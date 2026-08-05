@@ -59,10 +59,14 @@ export default function Navbar() {
     
     if (defaultDark) {
       document.documentElement.classList.add('dark');
-      setIsDarkMode(true);
+      window.requestAnimationFrame(() => {
+        setIsDarkMode(true);
+      });
     } else {
       document.documentElement.classList.remove('dark');
-      setIsDarkMode(false);
+      window.requestAnimationFrame(() => {
+        setIsDarkMode(false);
+      });
     }
   }, []);
 
@@ -107,7 +111,7 @@ export default function Navbar() {
         {/* Logo */}
         <a 
           href="#home" 
-          onClick={(e) => handleNavClick(e as any, '#home')}
+          onClick={(e) => handleNavClick(e, '#home')}
           className="text-lg font-bold tracking-wider text-foreground select-none cursor-pointer"
         >
           K.J<span className="text-accent animate-pulse">.</span>
@@ -155,10 +159,10 @@ export default function Navbar() {
           {/* Let's Talk Button */}
           <a
             href="#contact"
-            onClick={(e) => handleNavClick(e as any, '#contact')}
+            onClick={(e) => handleNavClick(e, '#contact')}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest bg-zinc-950 dark:bg-zinc-50 text-zinc-50 dark:text-zinc-950 px-5 py-2.5 rounded-full hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
           >
-            Let's Talk
+            Let&apos;s Talk
             <MessageSquare size={13} />
           </a>
         </nav>
@@ -213,10 +217,10 @@ export default function Navbar() {
               <li className="pt-2 border-t border-border">
                 <a
                   href="#contact"
-                  onClick={(e) => handleNavClick(e as any, '#contact')}
+                  onClick={(e) => handleNavClick(e, '#contact')}
                   className="w-full inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest bg-accent text-white px-5 py-3 rounded-full hover:bg-accent/90"
                 >
-                  Let's Talk
+                  Let&apos;s Talk
                   <MessageSquare size={13} />
                 </a>
               </li>

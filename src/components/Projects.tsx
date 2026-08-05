@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Container from './ui/Container';
 import SectionTitle from './ui/SectionTitle';
-import Button from './ui/Button';
-import { projectsData, Project } from '@/data/portfolioData';
+import { projectsData } from '@/data/portfolioData';
 import { ExternalLink, Star, GitFork, ArrowUpRight } from 'lucide-react';
 
 const GithubIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (

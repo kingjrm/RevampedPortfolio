@@ -8,7 +8,7 @@ import { experienceData } from '@/data/portfolioData';
 import { Briefcase, Trophy, Globe, Users, Cpu, Award } from 'lucide-react';
 
 // Maps icon names to Lucide icons
-const iconMap: Record<string, React.ComponentType<any>> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {
   Briefcase,
   Trophy,
   Globe,

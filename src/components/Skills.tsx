@@ -7,7 +7,7 @@ import SectionTitle from './ui/SectionTitle';
 import { skillCategories } from '@/data/portfolioData';
 import { Code2, Database, Layout, Settings } from 'lucide-react';
 
-const iconMap: Record<string, React.ComponentType<any>> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {
   Code2,
   Database,
   Framer: Layout,

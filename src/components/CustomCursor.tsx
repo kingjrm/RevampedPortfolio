@@ -18,7 +18,9 @@ export default function CustomCursor() {
     // Activate custom cursor class in desktop devices
     if (window.matchMedia('(pointer: fine)').matches) {
       document.documentElement.classList.add('custom-cursor-active');
-      setIsVisible(true);
+      window.requestAnimationFrame(() => {
+        setIsVisible(true);
+      });
     }
 
     const moveCursor = (e: MouseEvent) => {

@@ -6,7 +6,7 @@ import Container from './ui/Container';
 import SectionTitle from './ui/SectionTitle';
 import Button from './ui/Button';
 import { personalInfo } from '@/data/portfolioData';
-import { Award, GraduationCap, Calendar, Download, Sparkles, CheckCircle2, X } from 'lucide-react';
+import { Download, CheckCircle2, X } from 'lucide-react';
 
 export default function About() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -151,7 +151,7 @@ export default function About() {
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200/20 dark:border-emerald-800/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Dean's Lister
+                      Dean&apos;s Lister
                     </span>
                   </div>
                   <p className="text-xs text-zinc-500 leading-relaxed">
