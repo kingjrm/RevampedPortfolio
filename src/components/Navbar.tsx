@@ -1,73 +1,102 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Menu, X, MessageSquare } from 'lucide-react';
+import Image from 'next/image';
+import {
+  User,
+  FolderGit2,
+  Briefcase,
+  Cpu,
+  Award,
+  Sun,
+  Moon,
+  Mail,
+  FileDown,
+} from 'lucide-react';
+import { personalInfo } from '@/data/portfolioData';
 
 interface NavItem {
+  id: string;
   label: string;
-  href: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
 }
 
 const navItems: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' }
+  { id: 'overview', label: 'Overview', icon: User },
+  { id: 'projects', label: 'Projects', icon: FolderGit2 },
+  { id: 'experience', label: 'Experience', icon: Briefcase },
+  { id: 'skills', label: 'Skills', icon: Cpu },
+  { id: 'credentials', label: 'Honors', icon: Award },
 ];
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const GithubIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+  </svg>
+);
 
-  // Scroll handler for glass effect & active link tracking
+const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+export default function Navbar() {
+  const [activeSection, setActiveSection] = useState('overview');
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const shouldBeDark = savedTheme ? savedTheme === 'dark' : true;
+
+    if (shouldBeDark) {
+      document.documentElement.classList.add('dark');
+      setIsDarkMode(true);
+    } else {
+      document.documentElement.classList.remove('dark');
+      setIsDarkMode(false);
+    }
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      // Detect active section
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = window.scrollY + 180;
       for (const item of navItems) {
-        const id = item.href.slice(1);
-        const element = document.getElementById(id);
+        const element = document.getElementById(item.id);
         if (element) {
           const top = element.offsetTop;
           const height = element.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(id);
+            setActiveSection(item.id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Theme management
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    // Default to dark mode if not set, matching the user's preference
-    const defaultDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
-    
-    if (defaultDark) {
-      document.documentElement.classList.add('dark');
-      window.requestAnimationFrame(() => {
-        setIsDarkMode(true);
-      });
-    } else {
-      document.documentElement.classList.remove('dark');
-      window.requestAnimationFrame(() => {
-        setIsDarkMode(false);
-      });
-    }
   }, []);
 
   const toggleTheme = () => {
@@ -82,152 +111,170 @@ export default function Navbar() {
     }
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.slice(1);
-    const element = document.getElementById(targetId);
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
     if (element) {
-      const offsetTop = element.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-      setIsMobileMenuOpen(false);
+      const yOffset = window.innerWidth < 768 ? -76 : -24;
+      const top = element.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+      setActiveSection(id);
     }
   };
 
   return (
-    <motion.header
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-        isScrolled 
-          ? 'bg-background/70 border-border backdrop-blur-md shadow-sm' 
-          : 'bg-transparent border-transparent'
-      }`}
-    >
-      <div className="mx-auto max-w-[1200px] px-6 md:px-12 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a 
-          href="#home" 
-          onClick={(e) => handleNavClick(e, '#home')}
-          className="text-lg font-bold tracking-wider text-foreground select-none cursor-pointer"
+    <>
+      {/* Desktop Fixed Left Icon-Rail (Tammy Jane-inspired compact shell) */}
+      <aside
+        aria-label="Primary navigation"
+        className="hidden md:flex fixed left-0 top-0 bottom-0 w-16 z-40 flex-col items-center justify-between py-5 border-r border-border bg-card/90 backdrop-blur-md"
+      >
+        {/* Top Monogram / Avatar */}
+        <button
+          onClick={() => scrollToSection('overview')}
+          title={personalInfo.name}
+          className="group relative w-10 h-10 rounded-xl overflow-hidden border border-border hover:border-accent transition-colors cursor-pointer"
         >
-          K.J<span className="text-accent animate-pulse">.</span>
-        </a>
+          <Image
+            src="/assets/images/Formal.png"
+            alt={personalInfo.name}
+            width={40}
+            height={40}
+            className="w-full h-full object-cover object-top"
+          />
+          <span className="pointer-events-none absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-card-elevated border border-border text-xs font-medium text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+            {personalInfo.shortName}
+          </span>
+        </button>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-6">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.slice(1);
-              return (
-                <li key={item.label} className="relative py-2">
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`text-[14px] font-medium transition-colors duration-300 hover:text-foreground relative ${
-                      isActive ? 'text-foreground font-semibold' : 'text-secondary-text'
-                    }`}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeNavIndicator"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="h-4 w-[1px] bg-border" />
-
-          {/* Theme Switcher */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-muted text-secondary-text hover:text-foreground transition-colors duration-300 cursor-pointer outline-none"
-            aria-label="Toggle Theme"
-          >
-            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          {/* Let's Talk Button */}
-          <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest bg-zinc-950 dark:bg-zinc-50 text-zinc-50 dark:text-zinc-950 px-5 py-2.5 rounded-full hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
-          >
-            Let&apos;s Talk
-            <MessageSquare size={13} />
-          </a>
+        {/* Center Section Navigation Icons */}
+        <nav className="flex flex-col items-center gap-2">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                aria-label={item.label}
+                className={`group relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-accent text-white shadow-md shadow-accent/25'
+                    : 'text-secondary-text hover:text-foreground hover:bg-muted'
+                }`}
+              >
+                <Icon size={18} />
+                <span className="pointer-events-none absolute left-14 px-2.5 py-1 rounded-md bg-card-elevated border border-border text-xs font-medium text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Mobile Toggle Buttons */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Bottom Utility & Social Links */}
+        <div className="flex flex-col items-center gap-2">
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-muted text-secondary-text hover:text-foreground transition-colors duration-300"
-            aria-label="Toggle Theme"
+            aria-label="Toggle theme"
+            title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-secondary-text hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
-            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+            {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-full hover:bg-muted text-foreground transition-colors duration-300"
-            aria-label="Toggle Mobile Menu"
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden w-full bg-background border-t border-border overflow-hidden"
+          <div className="w-6 h-px bg-border my-0.5" />
+
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-secondary-text hover:text-foreground hover:bg-muted transition-colors"
           >
-            <ul className="px-6 py-4 space-y-4">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.slice(1);
-                return (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.href)}
-                      className={`block py-1 text-sm font-medium transition-colors ${
-                        isActive ? 'text-accent font-semibold' : 'text-secondary-text'
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-              <li className="pt-2 border-t border-border">
-                <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, '#contact')}
-                  className="w-full inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest bg-accent text-white px-5 py-3 rounded-full hover:bg-accent/90"
+            <LinkedinIcon size={15} />
+          </a>
+
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-secondary-text hover:text-foreground hover:bg-muted transition-colors"
+          >
+            <GithubIcon size={15} />
+          </a>
+
+          <a
+            href={`mailto:${personalInfo.email}`}
+            aria-label="Email"
+            title="Send Email"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-secondary-text hover:text-foreground hover:bg-muted transition-colors"
+          >
+            <Mail size={15} />
+          </a>
+        </div>
+      </aside>
+
+      {/* Mobile Compact Sticky Header */}
+      <header className="md:hidden sticky top-0 z-40 w-full border-b border-border bg-card/90 backdrop-blur-md">
+        <div className="px-4 h-14 flex items-center justify-between gap-3">
+          <button
+            onClick={() => scrollToSection('overview')}
+            className="flex items-center gap-2.5 text-left cursor-pointer"
+          >
+            <Image
+              src="/assets/images/Formal.png"
+              alt={personalInfo.name}
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg object-cover object-top border border-border"
+            />
+            <span className="text-sm font-bold tracking-tight text-foreground">
+              {personalInfo.initials}
+              <span className="text-accent">.</span>
+            </span>
+          </button>
+
+          <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-accent text-white'
+                      : 'text-secondary-text hover:text-foreground hover:bg-muted'
+                  }`}
                 >
-                  Let&apos;s Talk
-                  <MessageSquare size={13} />
-                </a>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <a
+              href={personalInfo.resumeUrl}
+              download
+              aria-label="Download Resume"
+              className="p-2 rounded-lg text-secondary-text hover:text-foreground hover:bg-muted transition-colors"
+            >
+              <FileDown size={16} />
+            </a>
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="p-2 rounded-lg text-secondary-text hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            >
+              {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

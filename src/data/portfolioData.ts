@@ -1,15 +1,17 @@
 export interface Project {
   title: string;
+  subtitle?: string;
   description: string;
   tags: string[];
   url: string;
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
   image: string;
   category: 'web' | 'mobile' | 'design';
+  year?: string;
   features: string[];
   guideSteps: { title: string; desc: string }[];
-  repoStats: {
+  repoStats?: {
     stars: number;
     forks: number;
     watchers: number;
@@ -24,7 +26,19 @@ export interface Experience {
   date: string;
   location?: string;
   description: string;
-  type: 'milestone' | 'academic' | 'work' | 'event';
+  highlights?: string[];
+  tags?: string[];
+  type: 'work' | 'leadership';
+  iconName: string;
+}
+
+export interface HonorEvent {
+  id: string;
+  title: string;
+  organization: string;
+  date: string;
+  description: string;
+  category: 'award' | 'event';
   iconName: string;
 }
 
@@ -37,48 +51,101 @@ export interface SkillCategory {
 
 export const personalInfo = {
   name: "King Jerome P. Lacerna",
-  title: "Product & Innovation Lead / Full Stack Developer",
-  subTitle: "Web Developer & Creative Designer",
-  bio: "I craft clean, accessible, and performant digital experiences for startups and brands worldwide. Currently pursuing a Bachelor of Science in Information Technology at Batangas State University Lipa Campus, specializing in Service Management.",
-  location: "Padre Garcia, Batangas, Philippines",
+  shortName: "King Jerome",
+  initials: "KJ",
+  title: "Product & Innovation Lead · Full Stack Developer",
+  subTitle: "Full Stack Developer & UI/UX Designer",
+  bio: "Senior BSIT (Service Management) student at Batangas State University crafting clean, accessible web applications, design systems, and user-centered digital products.",
+  location: "Padre Garcia, Batangas, PH",
   email: "lacernakingjeromep@gmail.com",
   linkedin: "https://www.linkedin.com/in/king-jerome-lacerna-6a586334a",
   github: "https://github.com/kingjrm",
   resumeUrl: "/Resume - King Jerome P. Lacerna.pdf",
-  gwa: "1.42",
-  gwaDetails: "Dean's Lister • 3.5+ Year Honors. Expected Graduation: July 2026",
+  gwa: "1.4286",
+  gwaDetails: "Dean's Lister (1st–4th Year) • Expected Graduation: July 2026",
   semesters: [
-    { name: "1st Year • 1st Sem", gwa: "1.52", status: "Outstanding" },
-    { name: "1st Year • 2nd Sem", gwa: "1.48", status: "Outstanding" },
+    { name: "1st Year • 1st Sem", gwa: "1.52", status: "Dean's Lister" },
+    { name: "1st Year • 2nd Sem", gwa: "1.48", status: "Dean's Lister" },
     { name: "2nd Year • 1st Sem", gwa: "1.38", status: "President's List Equivalent" },
-    { name: "2nd Year • 2nd Sem", gwa: "1.40", status: "Outstanding" },
+    { name: "2nd Year • 2nd Sem", gwa: "1.40", status: "Dean's Lister" },
     { name: "3rd Year • 1st Sem", gwa: "1.35", status: "President's List Equivalent" },
     { name: "3rd Year • 2nd Sem", gwa: "1.32", status: "President's List Equivalent" },
-    { name: "4th Year • 1st Sem", gwa: "1.42", status: "Outstanding" }
+    { name: "4th Year • 1st Sem", gwa: "1.42", status: "Dean's Lister" }
   ]
 };
 
 export const projectsData: Project[] = [
   {
+    title: "Plotoryx",
+    subtitle: "Ad-Free Movies, TV & Anime Streaming",
+    description:
+      "A cinematic dark-mode streaming web platform for discovering and watching movies, TV shows, and anime with multi-server playback, watchlist tracking, and franchise collections.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Streaming UI"],
+    url: "https://plotoryx.vercel.app/",
+    liveUrl: "https://plotoryx.vercel.app/",
+    image: "/assets/images/plotoryx.png",
+    category: "web",
+    year: "2026",
+    features: [
+      "Full-bleed auto-rotating hero showcase with ratings, genre tags, and quick actions",
+      "Horizontal carousels for Trending, Top 10, New in Theaters, Franchises, and Coming Soon",
+      "Floating glassmorphic navigation with keyboard-accessible search (S shortcut) & Watchlist",
+      "Surprise Me random discovery action and multi-server media playback experience"
+    ],
+    guideSteps: [
+      { title: "Browse & Discover", desc: "Explore curated Top 10, Trending Today, Coming Soon, and major Franchise collections." },
+      { title: "Instant Search", desc: "Press 'S' or use the top pill search bar to jump straight to movies, shows, or anime." },
+      { title: "Inspect & Queue", desc: "Open title details for synopsis, cast/metadata, trailers, or save to Watchlist." },
+      { title: "Ad-Free Playback", desc: "Launch playback cleanly with selectable streaming servers and distraction-free UI." }
+    ]
+  },
+  {
+    title: "Giftly",
+    subtitle: "Zero-Signup Secret Santa Organizer",
+    description:
+      "A cheerful, privacy-first Secret Santa and holiday gift exchange web app where hosts create events, draw fair secret matches, and share a single link or event code.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Web App"],
+    url: "https://giftly-wheat.vercel.app/",
+    liveUrl: "https://giftly-wheat.vercel.app/",
+    image: "/assets/images/giftly.png",
+    category: "web",
+    year: "2026",
+    features: [
+      "Zero-signup workflow focused on speed and participant privacy",
+      "Dual-tab Start Exchange and Join / Open Link card interface",
+      "Dynamic participant roster builder with instant event code generation",
+      "Fair secret match drawing with shareable link and wishlist viewing"
+    ],
+    guideSteps: [
+      { title: "Create Exchange", desc: "Name the gift exchange, add an optional party date, and list participants." },
+      { title: "Draw Secret Matches", desc: "Generate randomized, fair Secret Santa pairings with one click." },
+      { title: "Share Single Link", desc: "Send the unique event code or invite link to everyone in the group." },
+      { title: "Claim & View Match", desc: "Participants open the link, claim their name, and view their match & wishlist." }
+    ]
+  },
+  {
     title: "Bookside",
-    description: "Bookside Street is a transaction-aware peer-to-peer textbook marketplace where book deals are transparent, secure, and accessible for university students.",
+    subtitle: "Peer-to-Peer Textbook Marketplace",
+    description:
+      "A transaction-aware peer-to-peer textbook marketplace where university students buy, negotiate, and trade academic books with escrow-style tracking.",
     tags: ["TypeScript", "React", "Tailwind CSS", "Marketplace"],
     url: "https://bookside.st",
     liveUrl: "https://bookside.st",
     githubUrl: "https://github.com/kingjrm/Bookside-Marketplace",
     image: "/assets/images/Bookside.jpg",
     category: "web",
+    year: "2025",
     features: [
-      "Secure peer-to-peer textbook marketplace registry",
-      "Interactive escrow transaction and delivery trackers",
-      "Real-time P2P messaging with shipping quotes",
-      "Auto catalog recommendations via camera ISBN scans"
+      "Peer-to-peer textbook marketplace registry tailored for university students",
+      "Interactive escrow transaction and delivery status trackers",
+      "Real-time P2P negotiation messaging with shipping quotes",
+      "Camera ISBN scan support for fast catalog matching"
     ],
     guideSteps: [
       { title: "Discover Books", desc: "Filter books, find syllabi matches, and check regional textbook inventories." },
-      { title: "Seller Negotiation", desc: "Chat with students to negotiate book states and discuss delivery options." },
-      { title: "Escrow Checkout", desc: "Submit payments which remain protected until books are received and checked." },
-      { title: "Escrow Release", desc: "Inspect books and finalize operations, sending balances instantly to sellers." }
+      { title: "Seller Negotiation", desc: "Chat with students to verify book condition and agree on delivery options." },
+      { title: "Escrow Checkout", desc: "Submit payments protected until books are received and verified." },
+      { title: "Escrow Release", desc: "Confirm receipt and finalize the order to release seller funds." }
     ],
     repoStats: {
       stars: 34,
@@ -92,25 +159,28 @@ export const projectsData: Project[] = [
     }
   },
   {
-    title: "Responsys • MDRRMO Padre Garcia",
-    description: "An incident management and disaster response system designed for the MDRRMO of Padre Garcia, enabling citizens to report emergencies and allowing dispatchers to coordinate rapid units in real-time.",
-    tags: ["Figma", "Design System", "React", "Node.js"],
+    title: "Responsys • MDRRMO",
+    subtitle: "Disaster Incident & Dispatch Platform",
+    description:
+      "An incident management and disaster response capstone system for MDRRMO Padre Garcia enabling citizen emergency reporting and real-time dispatcher unit coordination.",
+    tags: ["React", "Node.js", "MongoDB", "Figma"],
     url: "https://www.figma.com/design/lVszmaSnQdLW7cx2S8srut/MDRRMO-Capstone?node-id=0-1",
     liveUrl: "https://responsysgarcia.com",
     githubUrl: "https://github.com/kingjrm/Responsys-MDRRMO",
     image: "/assets/images/responsysFigma.jpg",
     category: "web",
+    year: "2025",
     features: [
-      "One-tap emergency reporting with instant coordinate drop",
-      "Centralized dispatcher panel overlaying GPS incident maps",
-      "Drag-and-drop responder crew dispatch controls",
-      "Real-time event timelines and emergency radio telemetry logs"
+      "One-tap citizen emergency reporting with GPS coordinate pin drop",
+      "Centralized dispatcher console overlaying live incident maps",
+      "Drag-and-drop responder crew assignment and routing controls",
+      "Real-time incident timelines and telemetry logs"
     ],
     guideSteps: [
-      { title: "Crisis Report", desc: "Citizens file reports, upload visual files, and drop geographic emergency pins." },
-      { title: "Dispatcher Alarm", desc: "The Padre Garcia command center rings and plots alerts on full-screen maps." },
-      { title: "Unit Routing", desc: "Dispatchers verify details and assign nearby MDRRMO units via drag-and-drop routing." },
-      { title: "Responder Portal", desc: "Crews receive dispatch coordinates and log updates from cellular devices." }
+      { title: "Crisis Report", desc: "Citizens file reports, attach photos, and drop geographic emergency pins." },
+      { title: "Dispatcher Alert", desc: "The Padre Garcia command center plots incoming alerts on full-screen maps." },
+      { title: "Unit Routing", desc: "Dispatchers verify details and assign nearby MDRRMO units." },
+      { title: "Responder Portal", desc: "Field crews receive dispatch coordinates and log status updates." }
     ],
     repoStats: {
       stars: 28,
@@ -125,23 +195,26 @@ export const projectsData: Project[] = [
   },
   {
     title: "OJT Organizer",
-    description: "A comprehensive On-the-Job Training tracking application for monitoring student progress, managing daily logs, and facilitating communication between trainees, supervisors, and coordinators.",
+    subtitle: "Internship Tracking & Approval System",
+    description:
+      "An On-the-Job Training tracking application for monitoring student internship hours, daily logs, supervisor sign-offs, and coordinator analytics.",
     tags: ["Figma", "Design System", "Product Management"],
     url: "https://www.figma.com/design/SdRPGA0j5V7RWUEyJmgBN7/OJT-Organizer?node-id=0-1",
     githubUrl: "https://github.com/kingjrm/OJT-Organizer",
     image: "/assets/images/ojtFigma.jpg",
     category: "design",
+    year: "2025",
     features: [
-      "Real-time student hour logging & supervisor approvals",
-      "Dynamic dashboard for coordinator analytics tracking",
-      "Interactive timesheet generation with certified export modes",
-      "Structured trainee onboarding and progress logging"
+      "Real-time student hour logging and supervisor approval workflows",
+      "Coordinator analytics dashboard for BSU requirement tracking",
+      "Structured timesheet generation with exportable reports",
+      "Guided trainee onboarding and milestone monitoring"
     ],
     guideSteps: [
-      { title: "Explore Blueprint", desc: "Open the Figma link to examine interactive dashboard layouts, user flows, and wireframes." },
-      { title: "Trainee Hours Logging", desc: "Students input completed daily tasks, check-in timestamps, and request manager authorization." },
-      { title: "Supervisor Approval", desc: "Supervisors view instant requests to sign off on student logged hours and rate performance." },
-      { title: "Analytics Dashboard", desc: "Coordinators track BSU requirements progress, check overall status, and verify documents." }
+      { title: "Explore Blueprint", desc: "Inspect interactive dashboard layouts, user flows, and wireframes in Figma." },
+      { title: "Trainee Hours Logging", desc: "Students log daily tasks and timestamps for supervisor verification." },
+      { title: "Supervisor Approval", desc: "Supervisors review requests, sign off hours, and rate performance." },
+      { title: "Analytics Dashboard", desc: "Coordinators track completion progress and verify documents." }
     ],
     repoStats: {
       stars: 14,
@@ -149,29 +222,65 @@ export const projectsData: Project[] = [
       watchers: 5,
       languages: [
         { name: "Figma Canvas", percent: 75 },
-        { name: "Framer Proto", percent: 25}
+        { name: "Framer Proto", percent: 25 }
+      ]
+    }
+  },
+  {
+    title: "LibraLink • BSU Lipa",
+    subtitle: "University Library & Attendance Blueprint",
+    description:
+      "High-fidelity library management and student attendance monitoring platform designed for Batangas State University – Lipa Campus.",
+    tags: ["Figma", "UI/UX", "Responsive", "Library System"],
+    url: "https://www.figma.com/design/IVB1rvkB3edy6krUrvnA86/High-Fidelity-Wireframe-Libralink?node-id=0-1",
+    githubUrl: "https://github.com/kingjrm/LibraLink-LMS",
+    image: "/assets/images/libralinkFigma.jpg",
+    category: "design",
+    year: "2024",
+    features: [
+      "Automated borrowing ledger and overdue penalty trackers",
+      "QR-code student check-in gateway for study area attendance",
+      "Searchable BSU library catalog inventory",
+      "Librarian console for rapid barcode checkouts"
+    ],
+    guideSteps: [
+      { title: "Interactive Wireframe", desc: "Review responsive high-fidelity BSU library interfaces on Figma." },
+      { title: "Access Logging", desc: "Students scan QR entry passes to log attendance inside library zones." },
+      { title: "Book Searching", desc: "Look up available volumes, check status, and queue borrowing slips." },
+      { title: "Librarian Check-in", desc: "Confirm slips via barcode scan and calculate return dates." }
+    ],
+    repoStats: {
+      stars: 16,
+      forks: 4,
+      watchers: 6,
+      languages: [
+        { name: "UI Design", percent: 80 },
+        { name: "UX Mapping", percent: 20 }
       ]
     }
   },
   {
     title: "Jawibi App",
-    description: "Jawibi is a mobile ordering system with dual admin and customer interfaces, primarily designed to help food establishments track sales and manage table orders efficiently.",
+    subtitle: "Dual-Interface Food Ordering Mobile App",
+    description:
+      "Mobile food ordering system with customer and admin interfaces built to help restaurants track sales and manage table queues efficiently.",
     tags: ["React Native", "Expo", "JavaScript", "Admin Dashboard"],
-    url: "#",
+    url: "https://github.com/kingjrm/Jawibi-Ordering-System",
     githubUrl: "https://github.com/kingjrm/Jawibi-Ordering-System",
     image: "/assets/images/jawibi.jpg",
     category: "mobile",
+    year: "2024",
     features: [
-      "Intuitive customer ordering menu with customizable options",
-      "Real-time dashboard matching table notifications",
-      "Detailed admin panels tracking daily sales analytics",
-      "Instant thermal printer integration for order receipts"
+      "Customizable customer menu with live cart management",
+      "Real-time table notification and order queue tracking",
+      "Daily sales analytics inside the admin panel",
+      "Thermal receipt printer integration support"
     ],
     guideSteps: [
-      { title: "Application Launch", desc: "Start the ordering system app on Android or iOS simulators via Expo Go client." },
-      { title: "Menu Selection", desc: "Select categories, choose custom side dishes, and add items into the active cart." },
-      { title: "Table Checkout", desc: "Confirm your table code, submit payments (Gcash/Cash), and request kitchen processing." },
-      { title: "Kitchen Display", desc: "Admins track incoming queues, update cook states, and process thermal printouts." }
+      { title: "Application Launch", desc: "Run the ordering system on Android or iOS simulators via Expo Go." },
+      { title: "Menu Selection", desc: "Browse categories, customize sides, and build an active table order." },
+      { title: "Table Checkout", desc: "Confirm table code, select payment method, and send to kitchen." },
+      { title: "Kitchen Display", desc: "Admins monitor incoming queues and update preparation status." }
     ],
     repoStats: {
       stars: 9,
@@ -185,54 +294,27 @@ export const projectsData: Project[] = [
     }
   },
   {
-    title: "LibraLink • BSU Lipa",
-    description: "High-fidelity digital library management blueprint designed for Batangas State University - Lipa Campus, featuring student check-ins and borrowing automation.",
-    tags: ["Figma", "UI/UX", "Responsive", "Library System"],
-    url: "https://www.figma.com/design/IVB1rvkB3edy6krUrvnA86/High-Fidelity-Wireframe-Libralink?node-id=0-1",
-    githubUrl: "https://github.com/kingjrm/LibraLink-LMS",
-    image: "/assets/images/libralinkFigma.jpg",
-    category: "design",
-    features: [
-      "Automated borrowing ledger and overdue book penalty trackers",
-      "QR-code student check-in access gateway",
-      "Comprehensive BSU library catalog inventory",
-      "Dynamic librarian dashboard for rapid book checkouts"
-    ],
-    guideSteps: [
-      { title: "Interactive Wireframe", desc: "Access high-fidelity BSU library designs on Figma. Experience responsive layouts." },
-      { title: "Access Logging", desc: "Students scan QR entry tickets to register attendance instantly inside study areas." },
-      { title: "Book Searching", desc: "Look up available book volumes, check inventory states, and queue borrowing slips." },
-      { title: "Librarian Checkin", desc: "Confirm slips by scanning barcodes, log borrowing logs, and calculate return dates." }
-    ],
-    repoStats: {
-      stars: 16,
-      forks: 4,
-      watchers: 6,
-      languages: [
-        { name: "UI Design", percent: 80 },
-        { name: "UX Mapping", percent: 20 }
-      ]
-    }
-  },
-  {
     title: "School Skill",
-    description: "A Learning Management System (LMS) designed to function like Google Classroom, providing tools for educators and students to collaborate, share learning items, and track grades.",
+    subtitle: "Collaborative LMS Workspace",
+    description:
+      "A Learning Management System designed for educators and students to collaborate, share materials, submit coursework, and track grades.",
     tags: ["Figma", "Vue.js", "Firebase", "LMS"],
     url: "https://www.figma.com/design/OpoVtpDbcDGxogNj0RdGrA/School-Skill",
     githubUrl: "https://github.com/kingjrm/School-Skill",
     image: "/assets/images/SchoolSkill.png",
     category: "design",
+    year: "2024",
     features: [
-      "Dynamic virtual class spaces with integrated access codes",
-      "Assignment deadlines tracking with calendar widgets",
-      "Flexible quizzes builder and student automatic grading curves",
-      "Interactive social feed supporting resource uploads"
+      "Virtual classrooms with invite access codes",
+      "Assignment deadline tracking and calendar widgets",
+      "Quiz builder with automated grading curves",
+      "Interactive class feed for resource sharing"
     ],
     guideSteps: [
-      { title: "Classroom Access", desc: "Students join teacher channels by keying in unique LMS security codes." },
-      { title: "Resources Sharing", desc: "Teachers write updates, post course materials, and trigger discussions." },
-      { title: "Submitting Homework", desc: "Students complete questionnaires, upload documents, and track deadlines." },
-      { title: "Teacher Grading", desc: "Teachers grade submissions, write feedback, and export scores spreadsheets." }
+      { title: "Classroom Access", desc: "Students join class channels using unique LMS invite codes." },
+      { title: "Resource Sharing", desc: "Educators post announcements, modules, and discussion prompts." },
+      { title: "Homework Submission", desc: "Students upload files and track upcoming deadlines." },
+      { title: "Teacher Grading", desc: "Educators review work, leave feedback, and export grade sheets." }
     ],
     repoStats: {
       stars: 13,
@@ -247,24 +329,27 @@ export const projectsData: Project[] = [
   },
   {
     title: "My Diary",
-    description: "A secure, client-side encrypted personal journaling system that helps users record thoughts, track daily moods, and review visual emotional progress timelines.",
+    subtitle: "Client-Side Encrypted Journal",
+    description:
+      "A private, client-side encrypted personal journaling web app for recording thoughts, tracking daily moods, and visualizing emotional trends.",
     tags: ["JavaScript", "HTML5", "CSS3", "Encryption"],
     url: "https://yellowgreen-shark-241679.hostingersite.com",
     liveUrl: "https://yellowgreen-shark-241679.hostingersite.com",
     githubUrl: "https://github.com/kingjrm/My-Thoughts",
     image: "/assets/images/diaryApp.jpg",
     category: "web",
+    year: "2024",
     features: [
-      "Secure client-side diary entry encryption",
-      "Mood trackings with monthly visual correlation analytics",
-      "Flexible rich text diary builder with markdown tools",
-      "Warm premium theme presets adapting to reading comfort"
+      "Client-side diary entry encryption for personal privacy",
+      "Monthly mood tracking with visual correlation charts",
+      "Rich text formatting with markdown-style editing",
+      "Warm reading themes and encrypted local exports"
     ],
     guideSteps: [
-      { title: "New Reflections", desc: "Initiate blank pages. Tag records with visual mood icons for statistics tracking." },
-      { title: "Diary Formatting", desc: "Apply blockquotes, highlights, bullet lists, or embed inline snapshots." },
-      { title: "Correlations Plotting", desc: "View monthly analytics illustrating mood histograms and word counters." },
-      { title: "Encrypted Export", desc: "Download entries as local encrypted files, ensuring complete reading privacy." }
+      { title: "New Reflections", desc: "Start an entry and tag your daily mood for trend tracking." },
+      { title: "Diary Formatting", desc: "Format entries with highlights, quotes, and structured lists." },
+      { title: "Mood Analytics", desc: "Inspect monthly mood histograms and writing activity." },
+      { title: "Encrypted Export", desc: "Download entries locally as encrypted backup files." }
     ],
     repoStats: {
       stars: 11,
@@ -278,24 +363,27 @@ export const projectsData: Project[] = [
     }
   },
   {
-    title: "InventoryBox (Admin)",
-    description: "An asset registry and warehouse manager designed for administrators to track stock SKU counts, storage locations, and automated purchase requests.",
-    tags: ["Python", "Flask", "Figma", "Inventory System"],
+    title: "InventoryBox",
+    subtitle: "Warehouse & SKU Asset Manager",
+    description:
+      "An administrative asset registry and warehouse manager to monitor SKU counts, storage bins, and automated restock purchase drafts.",
+    tags: ["Python", "Flask", "Figma", "Inventory"],
     url: "https://www.figma.com/design/oFwmxHmlpeE0EDAyYVaEZ6/InventoryBox",
     githubUrl: "https://github.com/kingjrm/InventoryBox",
     image: "/assets/images/inventoryBox.jpg",
     category: "design",
+    year: "2024",
     features: [
-      "Live SKU tracker dashboards with instant low-stock indicators",
-      "Supplier ledger integrations and auto purchase drafts",
-      "Multi-location storage bins and allocations tracking",
-      "Batch printout utility for catalog QR codes"
+      "Live SKU tracker with instant low-stock alert indicators",
+      "Supplier ledger integration and purchase order drafts",
+      "Multi-location storage bin allocation tracking",
+      "Batch QR code export utility for catalog items"
     ],
     guideSteps: [
-      { title: "Asset Registry", desc: "Populate details, set SKU prefixes, write tags, and input baseline counts." },
-      { title: "Barcode Scanning", desc: "Log stock items in/out instantly by scanning barcodes using connected cameras." },
-      { title: "Purchase Order", desc: "Draft restock requests, email suppliers, and track incoming shipments." },
-      { title: "Inventory Count", desc: "Export PDF sheets, execute physical inventory checks, and adjust balances." }
+      { title: "Asset Registry", desc: "Register SKU items, tags, and baseline inventory counts." },
+      { title: "Barcode Scanning", desc: "Log stock movement quickly via connected barcode scanners." },
+      { title: "Purchase Orders", desc: "Generate restock drafts and monitor incoming shipments." },
+      { title: "Inventory Audit", desc: "Export PDF sheets and reconcile physical stock counts." }
     ],
     repoStats: {
       stars: 15,
@@ -310,23 +398,26 @@ export const projectsData: Project[] = [
   },
   {
     title: "Modern Weather App",
-    description: "High-precision geographic meteorology mobile application utilizing OpenWeatherMap APIs, featuring 7-day visual predictions and adaptive weather themes.",
-    tags: ["Kotlin", "Android SDK", "REST API", "Weather API"],
+    subtitle: "Adaptive Android Meteorology Client",
+    description:
+      "Geographic weather mobile application powered by OpenWeatherMap APIs with 7-day forecast charts and adaptive time-of-day themes.",
+    tags: ["Kotlin", "Android SDK", "REST API", "OpenWeather"],
     url: "https://www.figma.com/design/JmpNFi8whNb84iDYHvU1Nq/Weather-App",
     githubUrl: "https://github.com/kingjrm/Modern-Weather",
     image: "/assets/images/weatherApp.jpg",
     category: "mobile",
+    year: "2024",
     features: [
-      "High-precision geographic meteorology using OpenWeather APIs",
-      "Adaptive gradient layers matching regional times and seasons",
-      "7-day predictions visual charts showing humidity trends",
-      "Multi-city bookmarked dashboard cycling metric widgets"
+      "Geographic forecasts powered by OpenWeatherMap REST APIs",
+      "Adaptive gradient backgrounds synced to local time & conditions",
+      "7-day temperature and humidity trend visualizations",
+      "Multi-city pinned dashboard for quick switching"
     ],
     guideSteps: [
-      { title: "Credentials Hook", desc: "Input OpenWeatherMap API credentials inside environment configuration variables." },
-      { title: "Location Access", desc: "Grant coordinate queries to trigger meteorology downloads for active locations." },
-      { title: "Detailed Analytics", desc: "Expand info panels to verify wind indices, UV indicators, and air qualities." },
-      { title: "Cycle Pinned Cities", desc: "Swipe screens horizontally to inspect conditions in different target capitals." }
+      { title: "API Setup", desc: "Configure OpenWeatherMap credentials in environment properties." },
+      { title: "Location Sync", desc: "Grant location permissions to fetch hyper-local weather telemetry." },
+      { title: "Detailed Metrics", desc: "Expand panels for UV index, wind speed, and air quality." },
+      { title: "Pinned Cities", desc: "Swipe across bookmarked cities to compare conditions." }
     ],
     repoStats: {
       stars: 19,
@@ -344,84 +435,151 @@ export const projectsData: Project[] = [
 export const experienceData: Experience[] = [
   {
     id: "exp-internship",
-    title: "Product & Innovation Lead (Internship)",
+    title: "Product & Innovation Lead (Intern)",
     organization: "Tech Executive Labs I.T. Solutions",
-    date: "2025 - Present",
+    date: "2025 – Present",
     location: "Batangas, Philippines",
-    description: "Leading product validation, interface mapping, and tech architecture strategies for active incubation platforms. Collaborating with cross-functional design and engineering units.",
+    description:
+      "Leading product validation, interface mapping, and technical architecture planning for active incubation platforms alongside cross-functional design and engineering teams.",
+    tags: ["Product Strategy", "UI/UX Architecture", "Next.js"],
     type: "work",
     iconName: "Briefcase"
   },
   {
-    id: "exp-challenge",
-    title: "2nd Place Winner - Creative Clicks UI/UX Challenge",
-    organization: "College of Informatics and Computing Sciences (CICS) - BatStateU",
+    id: "exp-webdev",
+    title: "Web Developer & Designer",
+    organization: "Independent & Cross-Functional Teams",
+    date: "Feb 2025 – Present",
+    location: "Batangas, Philippines",
+    description:
+      "Collaborate with cross-functional teams to translate technical and business requirements into responsive front-end components, UI/UX flows, and production web apps.",
+    tags: ["React", "TypeScript", "Figma", "Tailwind CSS"],
+    type: "work",
+    iconName: "Code2"
+  },
+  {
+    id: "exp-pm",
+    title: "Project Manager – Capstone Project",
+    organization: "Batangas State University (Responsys)",
+    date: "Jun 2025 – Present",
+    location: "Lipa City, Batangas",
+    description:
+      "Managed project timelines, system documentation, and team task assignments to deliver the MDRRMO Padre Garcia incident management platform on schedule.",
+    tags: ["Project Management", "Documentation", "Agile"],
+    type: "leadership",
+    iconName: "Kanban"
+  }
+];
+
+export const educationData = [
+  {
+    id: "edu-bsu",
+    school: "Batangas State University TNEU – Lipa Campus",
+    degree: "BS in Information Technology (Major in Service Management)",
+    date: "2022 – Expected July 2026",
+    location: "Lipa City, Batangas",
+    highlight: "GWA: 1.4286 • Dean's Lister (1st – 4th Year)",
+    description:
+      "Focusing on IT service management, full-stack software engineering, and human-centered UI/UX design systems."
+  },
+  {
+    id: "edu-shs",
+    school: "Pansol Integrated National High School",
+    degree: "Science, Technology, Engineering, and Mathematics (STEM)",
+    date: "Sep 2020 – Jun 2022",
+    location: "Padre Garcia / Lipa, Batangas",
+    highlight: "Graduated with High Honors",
+    description:
+      "Built foundational strengths in quantitative logic, algorithmic thinking, and structured science systems."
+  }
+];
+
+export const honorsAndEventsData: HonorEvent[] = [
+  {
+    id: "hon-challenge",
+    title: "2nd Place – Creative Clicks UI/UX Challenge",
+    organization: "CICS – Batangas State University",
     date: "Oct 2025",
-    description: "Designed and prototyped an intuitive community portal. Secured 2nd place out of competitive university teams for design alignment, ease of use, and visual systems.",
-    type: "event",
+    description:
+      "Awarded 2nd place among competing university teams for usability, visual hierarchy, and interactive community portal prototyping.",
+    category: "award",
     iconName: "Trophy"
   },
   {
-    id: "exp-expo",
-    title: "Techno SDG Exposition Participant",
-    organization: "Batangas State University",
-    date: "Oct 2025",
-    description: "Ideated and co-designed a digital sustainable community tool mapping to the UN Sustainable Development Goals (SDG) for sustainable cities.",
-    type: "event",
-    iconName: "Globe"
-  },
-  {
-    id: "exp-jpcs",
-    title: "Active Chapter Member",
-    organization: "Junior Philippine Computer Society (JPCS) - Lipa Chapter",
-    date: "Aug 2022 - Jun 2026",
-    description: "Collaborated in chapter tech forums, STEM tutoring meetups, and open-source seminars. Promoted information technology literacy in the community.",
-    type: "academic",
-    iconName: "Users"
-  },
-  {
-    id: "exp-bitcon",
-    title: "BITCON IoT & Future Tech Participant",
-    organization: "Lipa Academy Sports & Tech Convention",
-    date: "Apr 2025",
-    description: "Attended core lectures on Internet of Things (IoT), micro-services architectures, and serverless edge configurations.",
-    type: "event",
-    iconName: "Cpu"
-  },
-  {
-    id: "exp-world-innov",
+    id: "hon-world-innov",
     title: "World Innovation Day Certification",
     organization: "World Innovation Forum",
     date: "Apr 2025",
-    description: "Acquired certification in research paradigms addressing sustainable smart cities and community green technologies.",
-    type: "event",
+    description:
+      "Earned certification in research paradigms addressing sustainable smart cities and community-focused digital solutions.",
+    category: "award",
     iconName: "Award"
+  },
+  {
+    id: "hon-techsynergy",
+    title: "Techsynergy: Navigating the Digital Landscape",
+    organization: "BatStateU TNEU – Lipa City",
+    date: "2025",
+    description:
+      "Certified participant covering emerging digital technologies, innovation workflows, and modern IT service practices.",
+    category: "award",
+    iconName: "BadgeCheck"
+  },
+  {
+    id: "evt-jpcs",
+    title: "Active Chapter Member",
+    organization: "Junior Philippine Computer Society (JPCS) – Lipa",
+    date: "Aug 2022 – Jun 2026",
+    description:
+      "Participated in tech forums, STEM peer sessions, and campus IT initiatives promoting technical literacy and collaboration.",
+    category: "event",
+    iconName: "Users"
+  },
+  {
+    id: "evt-expo",
+    title: "Techno SDG Exposition – Junior",
+    organization: "Batangas State University",
+    date: "Oct 2025",
+    description:
+      "Ideated and co-designed a sustainable community tool aligned with UN Sustainable Development Goals for resilient cities.",
+    category: "event",
+    iconName: "Globe"
+  },
+  {
+    id: "evt-bitcon",
+    title: "BITCON IoT & Future Tech Participant",
+    organization: "Lipa Academy Sports & Tech Convention",
+    date: "Apr 2025",
+    description:
+      "Attended technical sessions on Internet of Things (IoT), microservice architectures, and edge computing patterns.",
+    category: "event",
+    iconName: "Cpu"
   }
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
     name: "Frontend",
-    description: "Languages and styling tools used to build modern, fluid, and responsive user interfaces.",
-    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js (App Router)", "Tailwind CSS"],
+    description: "Modern frameworks and UI languages for responsive, accessible web apps.",
+    skills: ["TypeScript", "JavaScript (ES6+)", "React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
     iconName: "Code2"
   },
   {
     name: "Backend & Databases",
-    description: "Server-side tech and databases for managing transactions, user state, and API routing.",
-    skills: ["PHP", "MySQL / SQL", "Node.js", "Python (Flask)", "REST APIs", "Firebase"],
+    description: "Server-side runtimes, APIs, and relational/cloud databases.",
+    skills: ["Node.js", "Python (Flask)", "PHP", "PostgreSQL", "MySQL / SQL", "Firebase", "REST APIs"],
     iconName: "Database"
   },
   {
     name: "Design & UX",
-    description: "Design tools and principles utilized to create premium, accessible high-fidelity prototypes.",
-    skills: ["Figma", "Canva", "UI/UX Prototyping", "Design Systems", "Responsive Layouts", "Aesthetic Mapping"],
+    description: "Prototyping and design systems for cohesive, human-centered products.",
+    skills: ["Figma", "Canva", "UI/UX Prototyping", "Design Systems", "Wireframing", "Responsive Design"],
     iconName: "Framer"
   },
   {
     name: "Tools & Practices",
-    description: "Version control tools, hosting platforms, and development standards that guarantee speed and quality.",
-    skills: ["Git", "GitHub", "Vercel / Hosting", "npm / package systems", "SEO Best Practices", "Accessibility (A11y)"],
+    description: "Version control, deployment platforms, and engineering quality standards.",
+    skills: ["Git", "GitHub", "Vercel", "Accessibility (A11y)", "SEO", "Project Management"],
     iconName: "Settings"
   }
 ];

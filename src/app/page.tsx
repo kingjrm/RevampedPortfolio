@@ -3,58 +3,40 @@
 import React from 'react';
 import { motion, useScroll } from 'framer-motion';
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
+import OverviewBento from '@/components/OverviewBento';
 import Projects from '@/components/Projects';
-import Experience from '@/components/Experience';
+import ExperienceAndEducation from '@/components/ExperienceAndEducation';
 import Skills from '@/components/Skills';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import CustomCursor from '@/components/CustomCursor';
+import CredentialsAndContact from '@/components/CredentialsAndContact';
 import GrainEffect from '@/components/GrainEffect';
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-between">
-      {/* Scroll Progress Bar */}
-      <motion.div 
-        className="scroll-progress-bar" 
-        style={{ scaleX: scrollYProgress }} 
+    <div className="relative min-h-screen bg-background text-foreground">
+      {/* Subtle Top Scroll Progress */}
+      <motion.div
+        className="scroll-progress-bar"
+        style={{ scaleX: scrollYProgress }}
       />
 
-      {/* Grain / Noise Tactile Overlay */}
+      {/* Tactile Grain Texture */}
       <GrainEffect />
 
-      {/* Dynamic Spring-Physics Blend-Mode Cursor */}
-      <CustomCursor />
-
-      {/* Sticky glass Header */}
+      {/* Left Fixed Icon Rail (Desktop) + Compact Top Header (Mobile) */}
       <Navbar />
 
-      <main className="flex-grow">
-        {/* Hero split layout landing */}
-        <Hero />
-
-        {/* Biography & Academic highlights */}
-        <About />
-
-        {/* Projects filter grids */}
-        <Projects />
-
-        {/* Vertical timelines */}
-        <Experience />
-
-        {/* Categorized skills */}
-        <Skills />
-
-        {/* Contact actions */}
-        <Contact />
+      {/* Centered Single-Page Bento Workspace */}
+      <main className="md:pl-16">
+        <div className="mx-auto max-w-[960px] px-4 sm:px-6 py-6 md:py-10 space-y-5">
+          <OverviewBento />
+          <Projects />
+          <ExperienceAndEducation />
+          <Skills />
+          <CredentialsAndContact />
+        </div>
       </main>
-
-      {/* Minimal Footer */}
-      <Footer />
     </div>
   );
 }

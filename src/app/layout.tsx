@@ -13,22 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport = {
-  themeColor: "#6366F1",
+  themeColor: "#7C3AED",
 };
 
 export const metadata: Metadata = {
-  title: "King Jerome P. Lacerna | Web Developer & Creative Designer",
-  description: "King Jerome P. Lacerna is an aspiring IT professional and full stack developer specializing in responsive web applications, design systems, and user-centered digital solutions.",
+  title: "King Jerome P. Lacerna | Full Stack Developer & UI/UX Designer",
+  description:
+    "King Jerome P. Lacerna is a Product & Innovation Lead, Full Stack Developer, and UI/UX Designer specializing in Next.js, TypeScript, and user-centered digital products.",
   keywords: [
     "King Jerome P. Lacerna",
     "Full Stack Developer",
-    "Web Developer",
-    "IT Support",
+    "UI/UX Designer",
     "Batangas State University",
-    "BSIT Student",
+    "Plotoryx",
+    "Giftly",
     "Bookside",
     "Responsys",
-    "OJT Organizer",
     "LibraLink"
   ],
   authors: [{ name: "King Jerome P. Lacerna" }],
@@ -43,9 +43,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+      </body>
     </html>
   );
 }
