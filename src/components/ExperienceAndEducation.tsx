@@ -1,13 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Briefcase, Code2, Kanban, GraduationCap, MapPin } from 'lucide-react';
+import { Briefcase, Code2, Kanban, BookOpen, GraduationCap, MapPin } from 'lucide-react';
 import { experienceData, educationData } from '@/data/portfolioData';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   Briefcase,
   Code2,
   Kanban,
+  BookOpen,
 };
 
 export default function ExperienceAndEducation() {
@@ -114,7 +115,7 @@ export default function ExperienceAndEducation() {
                     </span>
                   </div>
 
-                  <div className="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[11px] font-semibold">
+                  <div className="inline-block px-2.5 py-1 rounded-lg bg-accent-soft border border-accent/25 text-accent text-[11px] font-semibold">
                     {edu.highlight}
                   </div>
 

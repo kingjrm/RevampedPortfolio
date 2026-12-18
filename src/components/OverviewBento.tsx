@@ -75,8 +75,8 @@ export default function OverviewBento() {
               </div>
 
               <div className="space-y-1 min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[11px] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft border border-accent/25 text-accent text-[11px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                   Available for Roles &amp; Collaborations
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
@@ -120,7 +120,7 @@ export default function OverviewBento() {
               onClick={handleCopyEmail}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-muted/60 hover:bg-muted text-foreground text-xs font-medium transition-colors cursor-pointer"
             >
-              {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+              {copied ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
               {copied ? 'Email Copied' : 'Copy Email'}
             </button>
 
@@ -230,7 +230,7 @@ export default function OverviewBento() {
                 <p className="text-[11px] text-secondary-text truncate">
                   BSIT · Major in Service Management
                 </p>
-                <p className="text-[11px] text-emerald-500 font-medium mt-0.5">
+                <p className="text-[11px] text-accent font-medium mt-0.5">
                   {personalInfo.gwaDetails}
                 </p>
               </div>
@@ -315,7 +315,7 @@ export default function OverviewBento() {
                       <span className="text-sm font-bold font-mono text-accent block">
                         {sem.gwa}
                       </span>
-                      <span className="text-[10px] font-semibold text-emerald-500">
+                      <span className="text-[10px] font-semibold text-secondary-text">
                         {sem.status}
                       </span>
                     </div>

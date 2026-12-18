@@ -468,6 +468,18 @@ export const experienceData: Experience[] = [
     tags: ["Project Management", "Documentation", "Agile"],
     type: "leadership",
     iconName: "Kanban"
+  },
+  {
+    id: "exp-aral",
+    title: "ARAL Tutor",
+    organization: "ARAL Program (Grades 1–4)",
+    date: "Sep – Dec",
+    location: "Batangas, Philippines",
+    description:
+      "Taught children from Grades 1 to 4 how to read and do math, guiding young learners through foundational literacy and numeracy sessions.",
+    tags: ["Reading Literacy", "Mathematics", "Grades 1–4", "Tutoring"],
+    type: "leadership",
+    iconName: "BookOpen"
   }
 ];
 
