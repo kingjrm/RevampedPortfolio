@@ -124,6 +124,30 @@ export const projectsData: Project[] = [
     ]
   },
   {
+    title: "Attendly",
+    subtitle: "QR Student Attendance System",
+    description:
+      "A live QR Student Attendance System for instant classroom check-ins synced with class time windows, featuring camera-based QR scanning, manual student ID fallback, student QR pass registration, and an admin console.",
+    tags: ["Next.js", "TypeScript", "QR Scanner", "Web App"],
+    url: "https://attendly-web.onrender.com",
+    liveUrl: "https://attendly-web.onrender.com",
+    image: "/assets/images/attendly.png",
+    category: "web",
+    year: "2026",
+    features: [
+      "Camera-based QR Code Scanner with live status indicator and instant verification",
+      "Manual Student ID entry with optional subject selection for Grade 10–12 classes",
+      "Dedicated Student Portal, QR Pass Registration, and Admin Console routes",
+      "Real-time session check-in log paired with a live date and time clock"
+    ],
+    guideSteps: [
+      { title: "Scan QR or Enter ID", desc: "Start the camera scanner to read a student QR pass or enter a Student ID manually." },
+      { title: "Select Subject Window", desc: "Choose General Attendance or a specific class subject synced with time windows." },
+      { title: "Verify & Log Check-In", desc: "Record attendance instantly and view entries in Recent Check-Ins." },
+      { title: "Student & Admin Portals", desc: "Register for a QR pass or manage classes and records in the Admin Console." }
+    ]
+  },
+  {
     title: "School Skill",
     subtitle: "Collaborative Learning Management System (LMS)",
     description:
