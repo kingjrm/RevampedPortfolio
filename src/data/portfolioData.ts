@@ -437,7 +437,7 @@ export const experienceData: Experience[] = [
     id: "exp-internship",
     title: "Product & Innovation Lead (Intern)",
     organization: "Tech Executive Labs I.T. Solutions",
-    date: "2025 – Present",
+    date: "Feb 2026 – May 2026",
     location: "Batangas, Philippines",
     description:
       "Leading product validation, interface mapping, and technical architecture planning for active incubation platforms alongside cross-functional design and engineering teams.",
