@@ -59,6 +59,89 @@ body {
   transition: background-color 0.25s ease, color 0.2s ease;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.bento-card,
+main,
+section,
+article {
+  min-width: 0;
+}
+
+pre,
+code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+  }
+
+  main.md\:pl-16 {
+    padding-left: 0;
+  }
+
+  main > div {
+    padding-inline: 10px;
+  }
+
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  .bento-card {
+    border-radius: 0.875rem;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  [role="button"],
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [class*="min-w-["] ,
+  [class*="max-w-["] {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 374px) {
+  main > div {
+    padding-inline: 8px;
+  }
+
+  .bento-card {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .bento-card [class*="gap-"] {
+    gap: 0.5rem;
+  }
+}
+
 /* Subtle tactile grain overlay */
 .grain-overlay {
   position: fixed;

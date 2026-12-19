@@ -58,7 +58,7 @@ export default function OverviewBento() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 bento-card p-6 flex flex-col justify-between gap-5"
+          className="lg:col-span-7 bento-card p-4 sm:p-6 flex flex-col justify-between gap-5"
         >
           <div className="space-y-4">
             {/* Identity Row */}
@@ -103,10 +103,10 @@ export default function OverviewBento() {
           </div>
 
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-border/70">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/70">
             <a
               href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               <Mail size={14} />
               Email Me
@@ -114,22 +114,22 @@ export default function OverviewBento() {
 
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-muted/60 hover:bg-muted text-foreground text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-border bg-muted/60 hover:bg-muted text-foreground text-xs font-medium transition-colors cursor-pointer"
             >
               {copied ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
-              {copied ? 'Email Copied' : 'Copy Email'}
+              {copied ? 'Copied' : 'Copy Email'}
             </button>
 
             <a
               href={personalInfo.resumeUrl}
               download
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border hover:bg-muted text-foreground text-xs font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-border hover:bg-muted text-foreground text-xs font-medium transition-colors"
             >
               <FileDown size={14} />
               Resume PDF
             </a>
 
-            <div className="flex items-center gap-1.5 ml-auto">
+            <div className="flex items-center gap-1.5 w-full sm:w-auto sm:ml-auto pt-1 sm:pt-0">
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
@@ -178,17 +178,17 @@ export default function OverviewBento() {
               {experienceData.map((exp) => (
                 <div
                   key={exp.id}
-                  className="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-muted/40 border border-border/50"
+                  className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3 p-2.5 rounded-xl bg-muted/40 border border-border/50"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-foreground truncate">
+                    <p className="text-xs font-semibold text-foreground sm:truncate">
                       {exp.title}
                     </p>
-                    <p className="text-[11px] text-secondary-text truncate">
+                    <p className="text-[11px] text-secondary-text sm:truncate">
                       {exp.organization}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[10px] font-mono text-secondary-text bg-background px-2 py-0.5 rounded-md border border-border/60">
+                  <span className="self-start shrink-0 text-[10px] font-mono text-secondary-text bg-background px-2 py-0.5 rounded-md border border-border/60">
                     {exp.date}
                   </span>
                 </div>
@@ -218,23 +218,23 @@ export default function OverviewBento() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-muted/40 border border-border/50">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-muted/40 border border-border/50">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-foreground truncate">
+                <p className="text-xs font-semibold text-foreground">
                   Batangas State University TNEU – Lipa
                 </p>
-                <p className="text-[11px] text-secondary-text truncate">
+                <p className="text-[11px] text-secondary-text">
                   BSIT · Major in Service Management
                 </p>
                 <p className="text-[11px] text-accent font-medium mt-0.5">
                   {personalInfo.gwaDetails}
                 </p>
               </div>
-              <div className="shrink-0 text-right px-2.5 py-1.5 rounded-lg bg-accent-soft border border-accent/25">
+              <div className="self-start sm:self-auto shrink-0 sm:text-right px-2.5 py-1.5 rounded-lg bg-accent-soft border border-accent/25 flex sm:block items-center gap-2">
                 <span className="block text-sm font-bold font-mono text-foreground leading-none">
                   {personalInfo.gwa}
                 </span>
-                <span className="block text-[9px] font-bold uppercase tracking-wider text-accent mt-1">
+                <span className="block text-[9px] font-bold uppercase tracking-wider text-accent sm:mt-1">
                   GWA
                 </span>
               </div>
@@ -244,15 +244,15 @@ export default function OverviewBento() {
       </div>
 
       {/* Bottom 4-Tile Metrics Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-4">
         {quickStats.map((stat) => (
           <div
             key={stat.label}
-            className="bento-card px-4 py-3 flex items-center justify-between gap-3"
+            className="bento-card px-3.5 sm:px-4 py-3 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-1 sm:gap-3"
           >
-            <div>
-              <p className="text-[11px] font-medium text-secondary-text">{stat.label}</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">{stat.sub}</p>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-secondary-text truncate">{stat.label}</p>
+              <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">{stat.sub}</p>
             </div>
             <span className="text-base sm:text-lg font-bold font-mono text-foreground shrink-0">
               {stat.value}
@@ -264,7 +264,7 @@ export default function OverviewBento() {
       {/* Semestral GWA Modal */}
       <AnimatePresence>
         {isGwaModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

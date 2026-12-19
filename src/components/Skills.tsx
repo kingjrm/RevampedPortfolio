@@ -14,7 +14,7 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-8">
-      <div className="bento-card p-5 sm:p-6 space-y-4">
+      <div className="bento-card p-4 sm:p-6 space-y-4">
         <div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
             Tools &amp; Technologies

@@ -16,7 +16,7 @@ export default function ExperienceAndEducation() {
     <section id="experience" className="scroll-mt-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Experience Column */}
-        <div className="lg:col-span-7 bento-card p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-7 bento-card p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold tracking-tight text-foreground">
@@ -37,11 +37,11 @@ export default function ExperienceAndEducation() {
                   className="p-4 rounded-xl bg-muted/35 border border-border/60 hover:border-accent/40 transition-colors space-y-2.5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0 mt-0.5">
                         <Icon size={15} />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="text-sm font-bold text-foreground">{exp.title}</h3>
                         <p className="text-xs font-medium text-accent">{exp.organization}</p>
                       </div>
@@ -74,7 +74,7 @@ export default function ExperienceAndEducation() {
         </div>
 
         {/* Education Column */}
-        <div className="lg:col-span-5 bento-card p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+        <div className="lg:col-span-5 bento-card p-4 sm:p-6 space-y-4 flex flex-col justify-between">
           <div className="space-y-4">
             <div>
               <h2 className="text-lg font-bold tracking-tight text-foreground">

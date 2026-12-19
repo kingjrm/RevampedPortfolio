@@ -82,7 +82,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="scroll-mt-8">
-      <div className="bento-card p-5 sm:p-6 space-y-5">
+      <div className="bento-card p-4 sm:p-6 space-y-4 sm:space-y-5">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -303,7 +303,7 @@ export default function Projects() {
       {/* Project Case Study Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -316,10 +316,10 @@ export default function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-2xl bento-card bg-card shadow-2xl overflow-hidden z-10 flex flex-col max-h-[88vh]"
+              className="relative w-full max-w-2xl bento-card bg-card shadow-2xl overflow-hidden z-10 flex flex-col max-h-[90dvh]"
             >
               {/* Modal Header */}
-              <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-4">
+              <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-border flex items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base font-bold text-foreground">
@@ -343,7 +343,7 @@ export default function Projects() {
               </div>
 
               {/* Scrollable Content (clean hidden scrollbar) */}
-              <div className="p-5 overflow-y-auto no-scrollbar space-y-5">
+              <div className="p-4 sm:p-5 overflow-y-auto no-scrollbar space-y-4 sm:space-y-5">
                 <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-border bg-muted">
                   <Image
                     src={selectedProject.image}
@@ -439,7 +439,7 @@ export default function Projects() {
               </div>
 
               {/* Modal Footer Links */}
-              <div className="px-5 py-3.5 border-t border-border bg-muted/20 flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-t border-border bg-muted/20 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   {selectedProject.liveUrl && (
                     <a

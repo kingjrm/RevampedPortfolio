@@ -16,7 +16,7 @@ export default function WorkbenchPage() {
 
       {/* Centered Built-In SideLab System */}
       <main className="md:pl-16">
-        <div className="mx-auto max-w-[960px] px-4 sm:px-6 py-6 md:py-10">
+        <div className="mx-auto max-w-[960px] px-3.5 sm:px-6 pt-5 pb-24 md:py-10">
           <WorkbenchApp />
         </div>
       </main>

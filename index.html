@@ -147,11 +147,30 @@
         .hero-spark{display:none;} /* Hide sparkles on mobile */
         .hero-lines{display:none;} /* Simplify background on mobile */
         .intro-overlay .intro-particles{display:none;} /* Reduce animations on mobile */
+        #mobile-menu{width:min(20rem,calc(100vw - 1rem));right:.5rem;}
+        .hero-highlights{grid-template-columns:1fr;}
+        main .relative.w-\[290px\]{width:clamp(220px,78vw,290px);height:clamp(220px,78vw,290px);}
+        .floating-skills,
+        main [class*="-right-"],
+        main [class*="-left-"]{transform:scale(.88);}
+        .intro-logo{width:96px;height:96px;}
       }
       @media (max-width:480px){
-        .intro-logo{width:24; height:24;} /* Smaller logo on very small screens */
+        .intro-logo{width:88px;height:88px;} /* Smaller logo on very small screens */
         .intro-text{font-size:1.25rem;}
         .intro-subtitle{font-size:0.9rem;}
+        nav > div{height:64px;}
+        #mobile-menu{top:64px;}
+        main{padding-left:.75rem;padding-right:.75rem;}
+        main [class*="-right-8"],main [class*="-right-6"],main [class*="-right-4"]{right:-.25rem;}
+        main [class*="-left-6"]{left:-.25rem;}
+      }
+      @media (max-width:360px){
+        .hero-highlight{padding:.65rem .75rem;}
+        main [class*="-right-"] span,
+        main [class*="-left-"] span{display:none;}
+        main [class*="-right-"],main [class*="-left-"]{padding:.5rem;}
+        #mobile-menu{width:calc(100vw - 1rem);}
       }
     </style>
   </head>
@@ -719,7 +738,9 @@
   setupImageFallbacks();
   initScrollToTop();
 
-  // Cursor follower with delayed animation and color inversion
+  // Cursor follower with delayed animation and color inversion (fine pointers only)
+  const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (supportsFinePointer) {
   const cursorFollower = document.createElement('div');
   cursorFollower.style.position = 'fixed';
   cursorFollower.style.width = '50px';
@@ -749,6 +770,7 @@
   }
 
   updateFollower();
+  }
 
   syncWaveColorsToAbove();
 </script>

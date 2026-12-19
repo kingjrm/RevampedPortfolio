@@ -32,7 +32,7 @@ export default function CredentialsAndContact() {
       <section id="credentials" className="scroll-mt-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Awards & Certifications */}
-          <div className="bento-card p-5 sm:p-6 space-y-4">
+          <div className="bento-card p-4 sm:p-6 space-y-4">
             <div>
               <h2 className="text-lg font-bold tracking-tight text-foreground">
                 Honors &amp; Certifications
@@ -50,12 +50,12 @@ export default function CredentialsAndContact() {
                     key={item.id}
                     className="p-3.5 rounded-xl bg-muted/35 border border-border/60 space-y-1.5"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-start gap-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex items-start gap-2.5 min-w-0">
                         <div className="w-7 h-7 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0 mt-0.5">
                           <Icon size={14} />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="text-xs font-bold text-foreground">{item.title}</h3>
                           <p className="text-[11px] text-accent font-medium">
                             {item.organization}
@@ -66,7 +66,7 @@ export default function CredentialsAndContact() {
                         {item.date}
                       </span>
                     </div>
-                    <p className="text-xs text-secondary-text leading-relaxed pl-9">
+                    <p className="text-xs text-secondary-text leading-relaxed sm:pl-9">
                       {item.description}
                     </p>
                   </div>
@@ -76,7 +76,7 @@ export default function CredentialsAndContact() {
           </div>
 
           {/* Events & Community */}
-          <div className="bento-card p-5 sm:p-6 space-y-4">
+          <div className="bento-card p-4 sm:p-6 space-y-4">
             <div>
               <h2 className="text-lg font-bold tracking-tight text-foreground">
                 Events &amp; Community
@@ -94,12 +94,12 @@ export default function CredentialsAndContact() {
                     key={item.id}
                     className="p-3.5 rounded-xl bg-muted/35 border border-border/60 space-y-1.5"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-start gap-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex items-start gap-2.5 min-w-0">
                         <div className="w-7 h-7 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0 mt-0.5">
                           <Icon size={14} />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="text-xs font-bold text-foreground">{item.title}</h3>
                           <p className="text-[11px] text-accent font-medium">
                             {item.organization}
@@ -110,7 +110,7 @@ export default function CredentialsAndContact() {
                         {item.date}
                       </span>
                     </div>
-                    <p className="text-xs text-secondary-text leading-relaxed pl-9">
+                    <p className="text-xs text-secondary-text leading-relaxed sm:pl-9">
                       {item.description}
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export default function CredentialsAndContact() {
 
       {/* Compact Contact & Footer */}
       <section id="contact" className="scroll-mt-8">
-        <div className="bento-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bento-card p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-base font-bold text-foreground">
               Let&apos;s build something remarkable

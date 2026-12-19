@@ -33,7 +33,7 @@ export default function Home() {
 
       {/* Centered Single-Page Bento Workspace */}
       <main className="md:pl-16">
-        <div className="mx-auto max-w-[960px] px-4 sm:px-6 py-6 md:py-10 space-y-5">
+        <div className="mx-auto max-w-[960px] px-3.5 sm:px-6 pt-5 pb-24 md:py-10 space-y-4 sm:space-y-5">
           <OverviewBento />
           <Projects />
           <ExperienceAndEducation />

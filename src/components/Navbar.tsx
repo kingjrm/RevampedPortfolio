@@ -247,12 +247,12 @@ export default function Navbar() {
         </div>
       </aside>
 
-      {/* Mobile Compact Sticky Header */}
+      {/* Mobile Compact Top Header */}
       <header className="md:hidden sticky top-0 z-40 w-full border-b border-border bg-card/90 backdrop-blur-md">
-        <div className="px-4 h-14 flex items-center justify-between gap-3">
+        <div className="px-3.5 h-13 flex items-center justify-between gap-2">
           <button
             onClick={() => scrollToSection('overview')}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
+            className="flex items-center gap-2 text-left cursor-pointer shrink-0"
           >
             <Image
               src="/assets/images/Formal.png"
@@ -262,43 +262,23 @@ export default function Navbar() {
               className="w-7 h-7 rounded-lg object-cover object-top border border-border"
             />
             <span className="text-sm font-bold tracking-tight text-foreground">
-              {personalInfo.initials}
+              {personalInfo.shortName}
               <span className="text-accent">.</span>
             </span>
           </button>
 
-          <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {navItems.map((item) => {
-              const isActive = !isWorkbench && activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-accent text-white'
-                      : 'text-secondary-text hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-
+          <div className="flex items-center gap-1.5 shrink-0">
             <Link
               href="/workbench"
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
                 isWorkbench
                   ? 'bg-accent text-white'
                   : 'bg-accent-soft text-accent border border-accent/30'
               }`}
             >
-              <TerminalSquare size={12} />
-              SideLab
+              <TerminalSquare size={13} />
+              <span>SideLab</span>
             </Link>
-          </nav>
-
-          <div className="flex items-center gap-1 shrink-0">
             <a
               href={personalInfo.resumeUrl}
               download
@@ -317,6 +297,45 @@ export default function Navbar() {
           </div>
         </div>
       </header>
+
+      {/* Mobile Fixed Bottom App Dock (thumb-friendly across 320px+ screens) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-6 h-14 px-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = !isWorkbench && activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-accent'
+                    : 'text-secondary-text hover:text-foreground'
+                }`}
+              >
+                <Icon size={16} />
+                <span className="truncate max-w-full px-0.5">{item.label}</span>
+              </button>
+            );
+          })}
+
+          <Link
+            href="/workbench"
+            className={`flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-semibold transition-colors ${
+              isWorkbench
+                ? 'text-accent'
+                : 'text-secondary-text hover:text-foreground'
+            }`}
+          >
+            <TerminalSquare size={16} />
+            <span className="truncate max-w-full px-0.5">SideLab</span>
+          </Link>
+        </div>
+      </nav>
     </>
   );
 }
