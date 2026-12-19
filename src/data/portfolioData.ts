@@ -105,8 +105,8 @@ export const projectsData: Project[] = [
     description:
       "A cheerful, privacy-first Secret Santa and holiday gift exchange web app where hosts create events, draw fair secret matches, and share a single link or event code.",
     tags: ["Next.js", "React", "Tailwind CSS", "Web App"],
-    url: "https://giftly-wheat.vercel.app/",
-    liveUrl: "https://giftly-wheat.vercel.app/",
+    url: "https://giftly-8sac.onrender.com",
+    liveUrl: "https://giftly-8sac.onrender.com",
     image: "/assets/images/giftly.png",
     category: "web",
     year: "2026",
