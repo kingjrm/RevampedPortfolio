@@ -124,6 +124,88 @@ export const projectsData: Project[] = [
     ]
   },
   {
+    title: "School Skill",
+    subtitle: "Collaborative Learning Management System (LMS)",
+    description:
+      "A full-featured Learning Management System (LMS) built for educators and students to organize virtual classrooms, publish course modules, manage assignment deadlines, run interactive quizzes, and streamline grading workflows.",
+    tags: ["LMS", "Vue.js", "Firebase", "Figma"],
+    url: "https://www.figma.com/design/OpoVtpDbcDGxogNj0RdGrA/School-Skill",
+    githubUrl: "https://github.com/kingjrm/School-Skill",
+    image: "/assets/images/SchoolSkill.png",
+    category: "web",
+    year: "2024",
+    features: [
+      "Virtual classrooms with unique invite codes and role-based access",
+      "Assignment deadline tracking, file submissions, and calendar widgets",
+      "Interactive quiz builder with automated grading and score summaries",
+      "Real-time class stream for announcements, modules, and peer collaboration"
+    ],
+    guideSteps: [
+      { title: "Classroom Access", desc: "Students join class channels using unique LMS invite codes." },
+      { title: "Resource Sharing", desc: "Educators post announcements, modules, and discussion prompts." },
+      { title: "Homework Submission", desc: "Students upload deliverables and track upcoming deadlines." },
+      { title: "Teacher Grading", desc: "Educators review work, leave feedback, and export grade sheets." }
+    ],
+    repoStats: {
+      stars: 13,
+      forks: 2,
+      watchers: 3,
+      languages: [
+        { name: "Vue", percent: 65 },
+        { name: "Firebase", percent: 25 },
+        { name: "Tailwind", percent: 10 }
+      ]
+    }
+  },
+  {
+    title: "Genshin Spin",
+    subtitle: "Interactive Character & Party Randomizer",
+    description:
+      "An interactive Genshin Impact spin-wheel web app for generating randomized four-character party lineups, solo challenges, and elemental team compositions with custom filters.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Web App"],
+    url: "https://genshin-spin.vercel.app",
+    liveUrl: "https://genshin-spin.vercel.app",
+    image: "/assets/images/genshin-spin.jpg",
+    category: "web",
+    year: "2026",
+    features: [
+      "Smooth animated spin wheel for randomized character & challenge rolls",
+      "Elemental and weapon filters to tailor custom party pools",
+      "Instant 4-slot party builder for co-op and Spiral Abyss runs",
+      "Responsive dark-mode interface crafted for quick desktop and mobile spins"
+    ],
+    guideSteps: [
+      { title: "Filter Pool", desc: "Select desired elements, weapons, or include your full roster." },
+      { title: "Spin the Wheel", desc: "Launch an animated spin roll to pick your next character." },
+      { title: "Lock Party Slots", desc: "Fill all four team slots for randomized domain or Abyss runs." },
+      { title: "Re-Roll Anytime", desc: "Reset or spin individual slots for fresh team combinations." }
+    ]
+  },
+  {
+    title: "Genshin Archive",
+    subtitle: "Character, Weapon & Build Reference Hub",
+    description:
+      "A structured Genshin Impact archive and companion web app for browsing character profiles, weapon stats, artifact sets, and quick build references in a clean searchable interface.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Database UI"],
+    url: "https://genshin-archive-lyart.vercel.app",
+    liveUrl: "https://genshin-archive-lyart.vercel.app",
+    image: "/assets/images/genshin-archive.jpg",
+    category: "web",
+    year: "2026",
+    features: [
+      "Fast searchable directory of characters, weapons, and artifact sets",
+      "Elemental, rarity, and role filtering for rapid lookup",
+      "Clean build cards highlighting recommended stats and gear pairings",
+      "Bento-inspired dark layout optimized for readability during gameplay"
+    ],
+    guideSteps: [
+      { title: "Search & Filter", desc: "Filter entries by element, rarity, or weapon category." },
+      { title: "Inspect Profiles", desc: "Open character or weapon cards to review key stats and roles." },
+      { title: "Check Builds", desc: "Review recommended artifact sets and main-stat priorities." },
+      { title: "Compare Options", desc: "Switch seamlessly across tabs to plan team investments." }
+    ]
+  },
+  {
     title: "Bookside",
     subtitle: "Peer-to-Peer Textbook Marketplace",
     description:
@@ -290,40 +372,6 @@ export const projectsData: Project[] = [
         { name: "JavaScript", percent: 82 },
         { name: "React Native", percent: 15 },
         { name: "HTML/CSS", percent: 3 }
-      ]
-    }
-  },
-  {
-    title: "School Skill",
-    subtitle: "Collaborative LMS Workspace",
-    description:
-      "A Learning Management System designed for educators and students to collaborate, share materials, submit coursework, and track grades.",
-    tags: ["Figma", "Vue.js", "Firebase", "LMS"],
-    url: "https://www.figma.com/design/OpoVtpDbcDGxogNj0RdGrA/School-Skill",
-    githubUrl: "https://github.com/kingjrm/School-Skill",
-    image: "/assets/images/SchoolSkill.png",
-    category: "design",
-    year: "2024",
-    features: [
-      "Virtual classrooms with invite access codes",
-      "Assignment deadline tracking and calendar widgets",
-      "Quiz builder with automated grading curves",
-      "Interactive class feed for resource sharing"
-    ],
-    guideSteps: [
-      { title: "Classroom Access", desc: "Students join class channels using unique LMS invite codes." },
-      { title: "Resource Sharing", desc: "Educators post announcements, modules, and discussion prompts." },
-      { title: "Homework Submission", desc: "Students upload files and track upcoming deadlines." },
-      { title: "Teacher Grading", desc: "Educators review work, leave feedback, and export grade sheets." }
-    ],
-    repoStats: {
-      stars: 13,
-      forks: 2,
-      watchers: 3,
-      languages: [
-        { name: "Vue", percent: 65 },
-        { name: "Firebase", percent: 25 },
-        { name: "Tailwind", percent: 10 }
       ]
     }
   },
