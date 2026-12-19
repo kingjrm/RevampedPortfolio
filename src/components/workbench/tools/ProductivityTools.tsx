@@ -154,14 +154,13 @@ export function KeystrokeLabTool() {
   const [isFocused, setIsFocused] = useState(false);
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
-  const [lastMistakeTick, setLastMistakeTick] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const target = PASSAGES[lengthMode][passageIdx % PASSAGES[lengthMode].length];
   const isRunning = Boolean(startedAt && !finishedAt);
   const isDone = Boolean(finishedAt);
 
-  // Live 100ms ticker so WPM, CPM, and elapsed clock animate in real time
+  // Live 100ms ticker so WPM, CPM, and elapsed clock update smoothly
   useEffect(() => {
     if (!isRunning) return;
     const id = setInterval(() => setNowTick(Date.now()), 100);
@@ -184,13 +183,14 @@ export function KeystrokeLabTool() {
     setNowTick(Date.now());
     setStreak(0);
     setBestStreak(0);
-    setTimeout(() => inputRef.current?.focus(), 20);
+    requestAnimationFrame(() => inputRef.current?.focus());
   };
 
   const handleInput = (val: string) => {
     if (finishedAt) return;
     const clipped = val.slice(0, target.length);
     const now = Date.now();
+
     if (!startedAt && clipped.length > 0) {
       setStartedAt(now);
       setNowTick(now);
@@ -206,15 +206,29 @@ export function KeystrokeLabTool() {
         });
       } else {
         setStreak(0);
-        setLastMistakeTick(now);
       }
+    } else if (clipped.length < typed.length) {
+      // Allow erasing cleanly and recompute trailing correct streak
+      let trailing = 0;
+      for (let i = clipped.length - 1; i >= 0; i--) {
+        if (clipped[i] === target[i]) trailing++;
+        else break;
+      }
+      setStreak(trailing);
     }
 
     setTyped(clipped);
-    if (clipped.length >= target.length) {
+    if (clipped === target) {
       setFinishedAt(now);
       setNowTick(now);
     }
+  };
+
+  const finishEarly = () => {
+    if (!startedAt || finishedAt) return;
+    const now = Date.now();
+    setFinishedAt(now);
+    setNowTick(now);
   };
 
   const stats = useMemo(() => {
@@ -234,7 +248,8 @@ export function KeystrokeLabTool() {
     const minutes = elapsedMs > 0 ? Math.max(elapsedMs / 60000, 0.5 / 60) : 0;
     const wpm = minutes > 0 ? Math.round(correct / 5 / minutes) : 0;
     const cpm = minutes > 0 ? Math.round(correct / minutes) : 0;
-    const progress = target.length > 0 ? Math.min(100, Math.round((typed.length / target.length) * 100)) : 0;
+    const progress =
+      target.length > 0 ? Math.min(100, Math.round((typed.length / target.length) * 100)) : 0;
     const wordsCompleted = typed.trim() ? typed.trim().split(/\s+/).length : 0;
     const totalWords = target.trim().split(/\s+/).length;
 
@@ -282,6 +297,10 @@ export function KeystrokeLabTool() {
     },
   ];
 
+  const ringRadius = 15;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - stats.progress / 100);
+
   return (
     <div className="space-y-4">
       {/* Mode & Action Header */}
@@ -303,12 +322,9 @@ export function KeystrokeLabTool() {
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Live Combo Streak Pill */}
-          <motion.div
-            key={streak > 0 && streak % 10 === 0 ? `milestone-${streak}` : 'streak'}
-            animate={streak > 0 && streak % 10 === 0 ? { scale: [1, 1.15, 1] } : {}}
-            transition={{ duration: 0.25 }}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-mono ${
+          {/* Smooth Combo Streak Pill */}
+          <div
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-mono tabular-nums transition-colors duration-200 ${
               streak >= 15
                 ? 'bg-accent-soft border-accent/40 text-accent font-bold'
                 : 'bg-muted/50 border-border text-secondary-text'
@@ -316,7 +332,7 @@ export function KeystrokeLabTool() {
           >
             <Flame size={12} className={streak >= 15 ? 'text-accent' : ''} />
             <span>{streak} streak</span>
-          </motion.div>
+          </div>
 
           <button
             onClick={() => reset(lengthMode, true)}
@@ -334,15 +350,15 @@ export function KeystrokeLabTool() {
         </div>
       </div>
 
-      {/* Live Telemetry Bento Strip */}
+      {/* Live Telemetry Bento Strip (steady tabular numbers + smooth SVG ring) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         {metricCards.map((card) => {
           const Icon = card.icon;
+          const isCountCard = card.label === 'Live Count';
           return (
-            <motion.div
+            <div
               key={card.label}
-              layout
-              className={`p-3 rounded-xl border transition-colors ${
+              className={`p-3 rounded-xl border transition-colors duration-200 ${
                 card.highlight
                   ? 'bg-accent-soft/70 border-accent/40'
                   : 'bg-muted/35 border-border/70'
@@ -350,35 +366,53 @@ export function KeystrokeLabTool() {
             >
               <div className="flex items-center justify-between text-[11px] text-secondary-text">
                 <span>{card.label}</span>
-                <Icon size={13} className={card.highlight ? 'text-accent' : ''} />
+                {isCountCard ? (
+                  <svg width="18" height="18" viewBox="0 0 38 38" className="-rotate-90">
+                    <circle
+                      cx="19"
+                      cy="19"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      className="text-border"
+                    />
+                    <motion.circle
+                      cx="19"
+                      cy="19"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeDasharray={ringCircumference}
+                      animate={{ strokeDashoffset: ringOffset }}
+                      transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+                      className="text-accent"
+                    />
+                  </svg>
+                ) : (
+                  <Icon size={13} className={card.highlight ? 'text-accent' : ''} />
+                )}
               </div>
-              <motion.p
-                key={card.value}
-                initial={{ opacity: 0.75, y: -2 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.12 }}
-                className="text-lg sm:text-xl font-bold font-mono text-foreground mt-1"
-              >
+              <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-foreground mt-1">
                 {card.value}
-              </motion.p>
-              <p className="text-[10px] font-mono text-secondary-text mt-0.5 flex items-center gap-1">
+              </p>
+              <p className="text-[10px] font-mono tabular-nums text-secondary-text mt-0.5 flex items-center gap-1.5">
                 {card.label === 'Live Timer' && isRunning && (
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                 )}
                 {card.sub}
               </p>
-            </motion.div>
+            </div>
           );
         })}
       </div>
 
-      {/* Interactive Animated Passage Stage */}
-      <motion.div
-        key={lastMistakeTick}
-        animate={lastMistakeTick > 0 && streak === 0 && typed.length > 0 ? { x: [0, -4, 4, -2, 0] } : {}}
-        transition={{ duration: 0.22 }}
+      {/* Interactive Passage Stage (never remounts while typing so Backspace always works) */}
+      <div
         onClick={() => inputRef.current?.focus()}
-        className={`relative p-5 rounded-xl border transition-all cursor-text ${
+        className={`relative p-5 rounded-xl border transition-all duration-200 cursor-text ${
           isFocused
             ? 'bg-muted/45 border-accent shadow-lg shadow-accent/10'
             : 'bg-muted/30 border-border hover:border-accent/40'
@@ -389,10 +423,10 @@ export function KeystrokeLabTool() {
             {isDone
               ? 'Passage Complete'
               : isFocused
-              ? 'Active · Type Directly'
+              ? 'Active · Type or Backspace Freely'
               : 'Click Stage & Start Typing'}
           </span>
-          <span className="text-secondary-text">{stats.progress}%</span>
+          <span className="text-secondary-text tabular-nums">{stats.progress}%</span>
         </div>
 
         <div className="font-mono text-sm sm:text-base leading-relaxed select-none break-words">
@@ -405,7 +439,7 @@ export function KeystrokeLabTool() {
             return (
               <span
                 key={idx}
-                className={`relative transition-colors duration-75 ${
+                className={`relative transition-colors duration-100 ${
                   isCorrect
                     ? 'text-foreground'
                     : isWrong
@@ -418,8 +452,8 @@ export function KeystrokeLabTool() {
                 {isCursor && isFocused && (
                   <motion.span
                     aria-hidden="true"
-                    animate={{ opacity: [1, 0, 1] }}
-                    transition={{ duration: 0.9, repeat: Infinity }}
+                    animate={{ opacity: [1, 0.15, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
                     className="absolute -left-[1px] top-0.5 bottom-0.5 w-[2px] bg-accent rounded-full"
                   />
                 )}
@@ -429,7 +463,25 @@ export function KeystrokeLabTool() {
           })}
         </div>
 
-        {/* Accessible Transparent Input Overlay */}
+        {typed.length === target.length && !isDone && stats.errors > 0 && (
+          <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between gap-2 text-[11px]">
+            <span className="text-secondary-text">
+              Press <kbd className="px-1.5 py-0.5 rounded bg-background border border-border font-mono">Backspace</kbd> to fix typos, or finish as-is.
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                finishEarly();
+              }}
+              className="px-2.5 py-1 rounded-lg bg-accent text-white font-semibold cursor-pointer"
+            >
+              Finish Run
+            </button>
+          </div>
+        )}
+
+        {/* Permanently mounted full-cover input so clicks & Backspace work smoothly */}
         <input
           ref={inputRef}
           type="text"
@@ -442,26 +494,26 @@ export function KeystrokeLabTool() {
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          className="sr-only"
-        />
-      </motion.div>
-
-      {/* Smooth Animated Progress Track */}
-      <div className="h-2 w-full rounded-full bg-muted overflow-hidden border border-border/60">
-        <motion.div
-          className="h-full bg-accent rounded-full"
-          initial={{ width: 0 }}
-          animate={{ width: `${stats.progress}%` }}
-          transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-text"
         />
       </div>
 
-      {/* Animated Completion Banner */}
+      {/* Smooth Spring Progress Track */}
+      <div className="h-2 w-full rounded-full bg-muted overflow-hidden border border-border/60">
+        <motion.div
+          className="h-full bg-accent rounded-full"
+          initial={false}
+          animate={{ width: `${stats.progress}%` }}
+          transition={{ type: 'spring', stiffness: 220, damping: 28 }}
+        />
+      </div>
+
+      {/* Smooth Completion Banner */}
       <AnimatePresence>
         {isDone && (
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.25 }}
             className="p-4 rounded-xl bg-accent-soft border border-accent/35 flex flex-wrap items-center justify-between gap-3"
@@ -474,7 +526,7 @@ export function KeystrokeLabTool() {
                 <p className="text-xs font-bold text-foreground">
                   Run Complete — {stats.wpm} WPM at {stats.accuracy}% Accuracy
                 </p>
-                <p className="text-[11px] font-mono text-secondary-text">
+                <p className="text-[11px] font-mono tabular-nums text-secondary-text">
                   Finished {target.length} characters in {stats.elapsedSec.toFixed(1)}s · Peak Streak: {bestStreak}
                 </p>
               </div>
