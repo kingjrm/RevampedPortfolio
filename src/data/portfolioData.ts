@@ -149,35 +149,36 @@ export const projectsData: Project[] = [
   },
   {
     title: "School Skill",
-    subtitle: "Collaborative Learning Management System (LMS)",
+    subtitle: "Modern Learning Management System (LMS)",
     description:
-      "A full-featured Learning Management System (LMS) built for educators and students to organize virtual classrooms, publish course modules, manage assignment deadlines, run interactive quizzes, and streamline grading workflows.",
-    tags: ["LMS", "Vue.js", "Firebase", "Figma"],
-    url: "https://www.figma.com/design/OpoVtpDbcDGxogNj0RdGrA/School-Skill",
+      "A modern Next.js, React 19, Prisma & PostgreSQL Learning Management System (SchoolSKILLS) bringing courses, assignments, quizzes, grades, and campus announcements together across dedicated Student, Teacher, and Administrator portals.",
+    tags: ["Next.js", "React 19", "Prisma", "PostgreSQL"],
+    url: "https://school-lms-jdk1.onrender.com",
+    liveUrl: "https://school-lms-jdk1.onrender.com",
     githubUrl: "https://github.com/kingjrm/School-Skill",
-    image: "/assets/images/SchoolSkill.png",
+    image: "/assets/images/school-skill.png",
     category: "web",
-    year: "2024",
+    year: "2026",
     features: [
-      "Virtual classrooms with unique invite codes and role-based access",
-      "Assignment deadline tracking, file submissions, and calendar widgets",
-      "Interactive quiz builder with automated grading and score summaries",
-      "Real-time class stream for announcements, modules, and peer collaboration"
+      "Three role-based portals for students, educators, and administrators",
+      "6-character join-code course enrollment with academic term scheduling",
+      "Course Hub, Assignment Management, Quiz Engine, and Smart Grading",
+      "Live performance analytics, task planner, and priority campus announcements"
     ],
     guideSteps: [
-      { title: "Classroom Access", desc: "Students join class channels using unique LMS invite codes." },
-      { title: "Resource Sharing", desc: "Educators post announcements, modules, and discussion prompts." },
-      { title: "Homework Submission", desc: "Students upload deliverables and track upcoming deadlines." },
-      { title: "Teacher Grading", desc: "Educators review work, leave feedback, and export grade sheets." }
+      { title: "Portal Onboarding", desc: "Register or sign in to Student, Educator, or Admin LMS portals." },
+      { title: "Join With Code", desc: "Enroll in active courses using 6-character classroom join codes." },
+      { title: "Assignments & Quizzes", desc: "Complete modules, upload coursework, and take quizzes online." },
+      { title: "Grading & Analytics", desc: "Track live grades, academic schedules, and campus updates." }
     ],
     repoStats: {
       stars: 13,
       forks: 2,
       watchers: 3,
       languages: [
-        { name: "Vue", percent: 65 },
-        { name: "Firebase", percent: 25 },
-        { name: "Tailwind", percent: 10 }
+        { name: "TypeScript", percent: 70 },
+        { name: "Prisma", percent: 18 },
+        { name: "Tailwind", percent: 12 }
       ]
     }
   },
@@ -231,27 +232,27 @@ export const projectsData: Project[] = [
   },
   {
     title: "Bookside",
-    subtitle: "Peer-to-Peer Textbook Marketplace",
+    subtitle: "Nationwide New & Pre-Loved Book Marketplace",
     description:
-      "A transaction-aware peer-to-peer textbook marketplace where university students buy, negotiate, and trade academic books with escrow-style tracking.",
-    tags: ["TypeScript", "React", "Tailwind CSS", "Marketplace"],
+      "Bookside Street — an e-commerce book marketplace developed with Tech Executive Labs for discovering, buying, and selling new and pre-loved books nationwide, complete with genre browsing, Book Rush deals, condition grading, and seller verification.",
+    tags: ["TypeScript", "React", "Tailwind CSS", "E-Commerce"],
     url: "https://bookside.st",
     liveUrl: "https://bookside.st",
     githubUrl: "https://github.com/kingjrm/Bookside-Marketplace",
-    image: "/assets/images/Bookside.jpg",
+    image: "/assets/images/bookside-live.png",
     category: "web",
     year: "2025",
     features: [
-      "Peer-to-peer textbook marketplace registry tailored for university students",
-      "Interactive escrow transaction and delivery status trackers",
-      "Real-time P2P negotiation messaging with shipping quotes",
-      "Camera ISBN scan support for fast catalog matching"
+      "Genre-indexed catalog across Fiction, Business, YA, History, and Self-Help",
+      "Quick-filter discovery for Book Rush Deals, Under ₱200, and New Arrivals",
+      "Condition-graded product listings (New, Like New, Good) with 5-star ratings",
+      "Verified seller badges, cart checkout, and nationwide shipping support"
     ],
     guideSteps: [
-      { title: "Discover Books", desc: "Filter books, find syllabi matches, and check regional textbook inventories." },
-      { title: "Seller Negotiation", desc: "Chat with students to verify book condition and agree on delivery options." },
-      { title: "Escrow Checkout", desc: "Submit payments protected until books are received and verified." },
-      { title: "Escrow Release", desc: "Confirm receipt and finalize the order to release seller funds." }
+      { title: "Discover & Filter", desc: "Search titles or filter by genre, condition, price tier, and Book Rush deals." },
+      { title: "Inspect Listing", desc: "Check book condition grade, author metadata, ratings, and verified seller details." },
+      { title: "Add to Cart", desc: "Queue new or pre-loved titles into your cart for checkout." },
+      { title: "Nationwide Delivery", desc: "Complete your order and track shipping across the Philippines." }
     ],
     repoStats: {
       stars: 34,
