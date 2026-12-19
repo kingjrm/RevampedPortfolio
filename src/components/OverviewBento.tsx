@@ -297,7 +297,7 @@ export default function OverviewBento() {
                 </button>
               </div>
 
-              <div className="p-4 overflow-y-auto space-y-2.5">
+              <div className="p-4 overflow-y-auto no-scrollbar space-y-2.5">
                 {personalInfo.semesters.map((sem) => (
                   <div
                     key={sem.name}

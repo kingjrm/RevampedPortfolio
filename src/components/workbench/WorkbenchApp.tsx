@@ -164,6 +164,7 @@ export default function WorkbenchApp() {
       <div
         key={tool.id}
         onClick={() => setActiveToolId(tool.id)}
+        data-cursor="Launch"
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {

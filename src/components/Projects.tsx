@@ -176,6 +176,7 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setSelectedProject(project)}
+              data-cursor="Inspect"
               className="group rounded-xl border border-border bg-muted/25 hover:bg-muted/50 hover:border-accent/50 overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer"
             >
               <div>
@@ -341,8 +342,8 @@ export default function Projects() {
                 </button>
               </div>
 
-              {/* Scrollable Content */}
-              <div className="p-5 overflow-y-auto space-y-5">
+              {/* Scrollable Content (clean hidden scrollbar) */}
+              <div className="p-5 overflow-y-auto no-scrollbar space-y-5">
                 <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-border bg-muted">
                   <Image
                     src={selectedProject.image}
