@@ -1,7 +1,19 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, Copy, RefreshCw, RotateCcw } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Check,
+  Copy,
+  Flame,
+  Gauge,
+  RefreshCw,
+  RotateCcw,
+  Target,
+  Timer,
+  Trophy,
+  Type,
+} from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
 /* 1. CipherKey (Password Generator)                                  */
@@ -115,116 +127,368 @@ export function CipherKeyTool() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. KeystrokeLab (Typing Test)                                      */
+/* 2. KeystrokeLab (Redesigned Typing Lab with Live Counters & Motion) */
 /* ------------------------------------------------------------------ */
 const PASSAGES = {
-  short: 'Clean interfaces feel effortless because every edge case was thoughtfully resolved.',
-  medium:
+  short: [
+    'Clean interfaces feel effortless because every edge case was thoughtfully resolved.',
+    'Great tools stay out of your way and turn complex steps into one calm motion.',
+  ],
+  medium: [
     'Design systems bridge product vision and front-end engineering by turning spacing, typography, and color tokens into reusable components.',
-  long:
+    'Responsive layouts adapt fluidly across screens when hierarchy, rhythm, and contrast remain intentional at every breakpoint.',
+  ],
+  long: [
     'Building reliable software in the browser means respecting user privacy, minimizing network overhead, and keeping feedback loops immediate. When every interaction responds cleanly, tools feel like native extensions of thought.',
+    'Shipping thoughtful web applications takes more than clean syntax. It requires listening to real users, simplifying workflows, and refining details until every interaction feels fast, clear, and dependable.',
+  ],
 } as const;
 
 export function KeystrokeLabTool() {
   const [lengthMode, setLengthMode] = useState<keyof typeof PASSAGES>('short');
+  const [passageIdx, setPassageIdx] = useState(0);
   const [typed, setTyped] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
+  const [nowTick, setNowTick] = useState<number>(Date.now());
+  const [isFocused, setIsFocused] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [lastMistakeTick, setLastMistakeTick] = useState(0);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const target = PASSAGES[lengthMode];
+  const target = PASSAGES[lengthMode][passageIdx % PASSAGES[lengthMode].length];
+  const isRunning = Boolean(startedAt && !finishedAt);
+  const isDone = Boolean(finishedAt);
 
-  const reset = (nextMode: keyof typeof PASSAGES = lengthMode) => {
+  // Live 100ms ticker so WPM, CPM, and elapsed clock animate in real time
+  useEffect(() => {
+    if (!isRunning) return;
+    const id = setInterval(() => setNowTick(Date.now()), 100);
+    return () => clearInterval(id);
+  }, [isRunning]);
+
+  const reset = (
+    nextMode: keyof typeof PASSAGES = lengthMode,
+    cyclePassage = false
+  ) => {
     setLengthMode(nextMode);
+    if (cyclePassage) {
+      setPassageIdx((prev) => (prev + 1) % PASSAGES[nextMode].length);
+    } else if (nextMode !== lengthMode) {
+      setPassageIdx(0);
+    }
     setTyped('');
     setStartedAt(null);
     setFinishedAt(null);
+    setNowTick(Date.now());
+    setStreak(0);
+    setBestStreak(0);
+    setTimeout(() => inputRef.current?.focus(), 20);
   };
 
   const handleInput = (val: string) => {
     if (finishedAt) return;
+    const clipped = val.slice(0, target.length);
     const now = Date.now();
-    if (!startedAt && val.length > 0) setStartedAt(now);
-    setTyped(val);
-    if (val.length >= target.length) setFinishedAt(now);
+    if (!startedAt && clipped.length > 0) {
+      setStartedAt(now);
+      setNowTick(now);
+    }
+
+    if (clipped.length > typed.length) {
+      const idx = clipped.length - 1;
+      if (clipped[idx] === target[idx]) {
+        setStreak((prev) => {
+          const next = prev + 1;
+          setBestStreak((b) => Math.max(b, next));
+          return next;
+        });
+      } else {
+        setStreak(0);
+        setLastMistakeTick(now);
+      }
+    }
+
+    setTyped(clipped);
+    if (clipped.length >= target.length) {
+      setFinishedAt(now);
+      setNowTick(now);
+    }
   };
 
   const stats = useMemo(() => {
     let correct = 0;
+    let errors = 0;
     for (let i = 0; i < typed.length; i++) {
-      if (typed[i] === target[i]) correct++;
+      if (typed[i] === target[i]) {
+        correct++;
+      } else {
+        errors++;
+      }
     }
     const accuracy = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
-    const end = finishedAt ?? Date.now();
-    const minutes = startedAt ? Math.max((end - startedAt) / 60000, 1 / 60) : 0;
+    const end = finishedAt ?? nowTick;
+    const elapsedMs = startedAt ? Math.max(0, end - startedAt) : 0;
+    const elapsedSec = elapsedMs / 1000;
+    const minutes = elapsedMs > 0 ? Math.max(elapsedMs / 60000, 0.5 / 60) : 0;
     const wpm = minutes > 0 ? Math.round(correct / 5 / minutes) : 0;
-    return { accuracy, wpm, progress: Math.min(100, Math.round((typed.length / target.length) * 100)) };
-  }, [typed, target, startedAt, finishedAt]);
+    const cpm = minutes > 0 ? Math.round(correct / minutes) : 0;
+    const progress = target.length > 0 ? Math.min(100, Math.round((typed.length / target.length) * 100)) : 0;
+    const wordsCompleted = typed.trim() ? typed.trim().split(/\s+/).length : 0;
+    const totalWords = target.trim().split(/\s+/).length;
+
+    return {
+      correct,
+      errors,
+      accuracy,
+      elapsedSec,
+      wpm,
+      cpm,
+      progress,
+      wordsCompleted,
+      totalWords,
+    };
+  }, [typed, target, startedAt, finishedAt, nowTick]);
+
+  const metricCards = [
+    {
+      label: 'Live WPM',
+      value: `${stats.wpm}`,
+      sub: `${stats.cpm} CPM`,
+      icon: Gauge,
+      highlight: isRunning || isDone,
+    },
+    {
+      label: 'Accuracy',
+      value: `${stats.accuracy}%`,
+      sub: `${stats.errors} typo${stats.errors === 1 ? '' : 's'}`,
+      icon: Target,
+      highlight: false,
+    },
+    {
+      label: 'Live Timer',
+      value: `${stats.elapsedSec.toFixed(1)}s`,
+      sub: isRunning ? 'Counting live' : isDone ? 'Final time' : 'Ready',
+      icon: Timer,
+      highlight: isRunning,
+    },
+    {
+      label: 'Live Count',
+      value: `${typed.length}/${target.length}`,
+      sub: `${stats.wordsCompleted}/${stats.totalWords} words`,
+      icon: Type,
+      highlight: false,
+    },
+  ];
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1.5">
+      {/* Mode & Action Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap gap-1.5">
           {(['short', 'medium', 'long'] as const).map((m) => (
             <button
               key={m}
-              onClick={() => reset(m)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize cursor-pointer ${
+              onClick={() => reset(m, false)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
                 lengthMode === m
-                  ? 'bg-accent text-white'
+                  ? 'bg-accent text-white shadow-sm shadow-accent/25'
                   : 'bg-muted/50 border border-border text-secondary-text hover:text-foreground'
               }`}
             >
-              {m} passage
+              {m}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-mono">
-          <span className="px-2.5 py-1 rounded-lg bg-accent-soft text-accent font-bold">
-            {stats.wpm} WPM
-          </span>
-          <span className="px-2.5 py-1 rounded-lg bg-muted border border-border text-foreground">
-            {stats.accuracy}% Accuracy
-          </span>
+        <div className="flex items-center gap-2">
+          {/* Live Combo Streak Pill */}
+          <motion.div
+            key={streak > 0 && streak % 10 === 0 ? `milestone-${streak}` : 'streak'}
+            animate={streak > 0 && streak % 10 === 0 ? { scale: [1, 1.15, 1] } : {}}
+            transition={{ duration: 0.25 }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-mono ${
+              streak >= 15
+                ? 'bg-accent-soft border-accent/40 text-accent font-bold'
+                : 'bg-muted/50 border-border text-secondary-text'
+            }`}
+          >
+            <Flame size={12} className={streak >= 15 ? 'text-accent' : ''} />
+            <span>{streak} streak</span>
+          </motion.div>
+
           <button
-            onClick={() => reset()}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border hover:bg-muted text-secondary-text hover:text-foreground cursor-pointer"
+            onClick={() => reset(lengthMode, true)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium text-secondary-text hover:text-foreground cursor-pointer"
+          >
+            <RefreshCw size={12} /> Next
+          </button>
+
+          <button
+            onClick={() => reset(lengthMode, false)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium text-secondary-text hover:text-foreground cursor-pointer"
           >
             <RotateCcw size={12} /> Reset
           </button>
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-muted/35 border border-border font-mono text-sm leading-relaxed select-none">
-        {target.split('').map((ch, idx) => {
-          let cls = 'text-secondary-text';
-          if (idx < typed.length) {
-            cls = typed[idx] === ch ? 'text-foreground' : 'text-red-400 underline';
-          } else if (idx === typed.length) {
-            cls = 'text-accent bg-accent-soft rounded-xs';
-          }
+      {/* Live Telemetry Bento Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {metricCards.map((card) => {
+          const Icon = card.icon;
           return (
-            <span key={idx} className={cls}>
-              {ch}
-            </span>
+            <motion.div
+              key={card.label}
+              layout
+              className={`p-3 rounded-xl border transition-colors ${
+                card.highlight
+                  ? 'bg-accent-soft/70 border-accent/40'
+                  : 'bg-muted/35 border-border/70'
+              }`}
+            >
+              <div className="flex items-center justify-between text-[11px] text-secondary-text">
+                <span>{card.label}</span>
+                <Icon size={13} className={card.highlight ? 'text-accent' : ''} />
+              </div>
+              <motion.p
+                key={card.value}
+                initial={{ opacity: 0.75, y: -2 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.12 }}
+                className="text-lg sm:text-xl font-bold font-mono text-foreground mt-1"
+              >
+                {card.value}
+              </motion.p>
+              <p className="text-[10px] font-mono text-secondary-text mt-0.5 flex items-center gap-1">
+                {card.label === 'Live Timer' && isRunning && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                )}
+                {card.sub}
+              </p>
+            </motion.div>
           );
         })}
       </div>
 
-      <textarea
-        rows={3}
-        value={typed}
-        onChange={(e) => handleInput(e.target.value)}
-        placeholder="Start typing the passage above..."
-        className="w-full p-3 rounded-xl bg-background border border-border text-xs font-mono text-foreground focus:outline-none focus:border-accent"
-      />
+      {/* Interactive Animated Passage Stage */}
+      <motion.div
+        key={lastMistakeTick}
+        animate={lastMistakeTick > 0 && streak === 0 && typed.length > 0 ? { x: [0, -4, 4, -2, 0] } : {}}
+        transition={{ duration: 0.22 }}
+        onClick={() => inputRef.current?.focus()}
+        className={`relative p-5 rounded-xl border transition-all cursor-text ${
+          isFocused
+            ? 'bg-muted/45 border-accent shadow-lg shadow-accent/10'
+            : 'bg-muted/30 border-border hover:border-accent/40'
+        }`}
+      >
+        <div className="flex items-center justify-between mb-3 text-[10px] font-mono uppercase tracking-wider">
+          <span className={isFocused ? 'text-accent font-semibold' : 'text-secondary-text'}>
+            {isDone
+              ? 'Passage Complete'
+              : isFocused
+              ? 'Active · Type Directly'
+              : 'Click Stage & Start Typing'}
+          </span>
+          <span className="text-secondary-text">{stats.progress}%</span>
+        </div>
 
-      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-        <div
-          className="h-full bg-accent transition-all duration-150"
-          style={{ width: `${stats.progress}%` }}
+        <div className="font-mono text-sm sm:text-base leading-relaxed select-none break-words">
+          {target.split('').map((ch, idx) => {
+            const isTyped = idx < typed.length;
+            const isCorrect = isTyped && typed[idx] === ch;
+            const isWrong = isTyped && typed[idx] !== ch;
+            const isCursor = idx === typed.length && !isDone;
+
+            return (
+              <span
+                key={idx}
+                className={`relative transition-colors duration-75 ${
+                  isCorrect
+                    ? 'text-foreground'
+                    : isWrong
+                    ? 'text-red-400 bg-red-500/15 rounded-[2px] underline decoration-red-400'
+                    : isCursor
+                    ? 'text-accent'
+                    : 'text-secondary-text/65'
+                }`}
+              >
+                {isCursor && isFocused && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 0.9, repeat: Infinity }}
+                    className="absolute -left-[1px] top-0.5 bottom-0.5 w-[2px] bg-accent rounded-full"
+                  />
+                )}
+                {ch}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Accessible Transparent Input Overlay */}
+        <input
+          ref={inputRef}
+          type="text"
+          value={typed}
+          onChange={(e) => handleInput(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          aria-label="Typing practice input"
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+          className="sr-only"
+        />
+      </motion.div>
+
+      {/* Smooth Animated Progress Track */}
+      <div className="h-2 w-full rounded-full bg-muted overflow-hidden border border-border/60">
+        <motion.div
+          className="h-full bg-accent rounded-full"
+          initial={{ width: 0 }}
+          animate={{ width: `${stats.progress}%` }}
+          transition={{ type: 'spring', stiffness: 260, damping: 28 }}
         />
       </div>
+
+      {/* Animated Completion Banner */}
+      <AnimatePresence>
+        {isDone && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.25 }}
+            className="p-4 rounded-xl bg-accent-soft border border-accent/35 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center shrink-0">
+                <Trophy size={16} />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">
+                  Run Complete — {stats.wpm} WPM at {stats.accuracy}% Accuracy
+                </p>
+                <p className="text-[11px] font-mono text-secondary-text">
+                  Finished {target.length} characters in {stats.elapsedSec.toFixed(1)}s · Peak Streak: {bestStreak}
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => reset(lengthMode, true)}
+              className="px-3.5 py-2 rounded-xl bg-accent text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
+            >
+              Next Passage
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

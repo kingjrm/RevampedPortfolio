@@ -47,7 +47,7 @@ export default function OverviewBento() {
     { label: 'Shipped Projects', value: '11+', sub: 'Web, Mobile & UI/UX' },
     { label: 'Cumulative GWA', value: personalInfo.gwa, sub: "Dean's Lister (1st–4th Yr)" },
     { label: 'UI/UX Challenge', value: '2nd Place', sub: 'CICS Creative Clicks' },
-    { label: 'Graduating Class', value: '2026', sub: 'BSIT Service Mgmt' },
+    { label: 'BSIT Graduate', value: '2026', sub: 'Service Management' },
   ];
 
   return (

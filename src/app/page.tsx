@@ -9,12 +9,16 @@ import ExperienceAndEducation from '@/components/ExperienceAndEducation';
 import Skills from '@/components/Skills';
 import CredentialsAndContact from '@/components/CredentialsAndContact';
 import GrainEffect from '@/components/GrainEffect';
+import SiteIntro from '@/components/SiteIntro';
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
 
   return (
     <div className="relative min-h-screen bg-background text-foreground">
+      {/* Site Entrance Introduction */}
+      <SiteIntro />
+
       {/* Subtle Top Scroll Progress */}
       <motion.div
         className="scroll-progress-bar"
