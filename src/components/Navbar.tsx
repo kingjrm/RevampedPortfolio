@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   User,
   FolderGit2,
@@ -12,6 +14,7 @@ import {
   Moon,
   Mail,
   FileDown,
+  TerminalSquare,
 } from 'lucide-react';
 import { personalInfo } from '@/data/portfolioData';
 
@@ -62,6 +65,10 @@ const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
 );
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isWorkbench = pathname?.startsWith('/workbench');
+
   const [activeSection, setActiveSection] = useState('overview');
   const [isDarkMode, setIsDarkMode] = useState(true);
 
@@ -79,6 +86,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (isWorkbench) return;
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 180;
       for (const item of navItems) {
@@ -97,7 +105,7 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isWorkbench]);
 
   const toggleTheme = () => {
     if (isDarkMode) {
@@ -112,6 +120,10 @@ export default function Navbar() {
   };
 
   const scrollToSection = (id: string) => {
+    if (isWorkbench) {
+      router.push(`/#${id}`);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       const yOffset = window.innerWidth < 768 ? -76 : -24;
@@ -123,7 +135,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Desktop Fixed Left Icon-Rail (Tammy Jane-inspired compact shell) */}
+      {/* Desktop Fixed Left Icon-Rail */}
       <aside
         aria-label="Primary navigation"
         className="hidden md:flex fixed left-0 top-0 bottom-0 w-16 z-40 flex-col items-center justify-between py-5 border-r border-border bg-card/90 backdrop-blur-md"
@@ -146,11 +158,11 @@ export default function Navbar() {
           </span>
         </button>
 
-        {/* Center Section Navigation Icons */}
+        {/* Center Section Navigation Icons + Built-In SideLab System Tab */}
         <nav className="flex flex-col items-center gap-2">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activeSection === item.id;
+            const isActive = !isWorkbench && activeSection === item.id;
             return (
               <button
                 key={item.id}
@@ -169,6 +181,24 @@ export default function Navbar() {
               </button>
             );
           })}
+
+          <div className="w-6 h-px bg-border my-1" />
+
+          {/* Dedicated Side Tab for Built-In Side Projects System */}
+          <Link
+            href="/workbench"
+            aria-label="SideLab System (Built-in Tools)"
+            className={`group relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 border ${
+              isWorkbench
+                ? 'bg-accent text-white border-accent shadow-md shadow-accent/25'
+                : 'bg-accent-soft/70 text-accent border-accent/30 hover:bg-accent hover:text-white'
+            }`}
+          >
+            <TerminalSquare size={18} />
+            <span className="pointer-events-none absolute left-14 px-2.5 py-1 rounded-md bg-card-elevated border border-border text-xs font-medium text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+              SideLab · Built-in Tools
+            </span>
+          </Link>
         </nav>
 
         {/* Bottom Utility & Social Links */}
@@ -239,7 +269,7 @@ export default function Navbar() {
 
           <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = !isWorkbench && activeSection === item.id;
               return (
                 <button
                   key={item.id}
@@ -254,6 +284,18 @@ export default function Navbar() {
                 </button>
               );
             })}
+
+            <Link
+              href="/workbench"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
+                isWorkbench
+                  ? 'bg-accent text-white'
+                  : 'bg-accent-soft text-accent border border-accent/30'
+              }`}
+            >
+              <TerminalSquare size={12} />
+              SideLab
+            </Link>
           </nav>
 
           <div className="flex items-center gap-1 shrink-0">

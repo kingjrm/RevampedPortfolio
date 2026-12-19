@@ -75,10 +75,6 @@ export default function OverviewBento() {
               </div>
 
               <div className="space-y-1 min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft border border-accent/25 text-accent text-[11px] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                  Available for Roles &amp; Collaborations
-                </div>
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
                   {personalInfo.name}
                 </h1>
