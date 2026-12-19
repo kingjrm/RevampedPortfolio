@@ -81,8 +81,8 @@ export const projectsData: Project[] = [
     description:
       "A cinematic dark-mode streaming web platform for discovering and watching movies, TV shows, and anime with multi-server playback, watchlist tracking, and franchise collections.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Streaming UI"],
-    url: "https://plotoryx.vercel.app/",
-    liveUrl: "https://plotoryx.vercel.app/",
+    url: "https://plotoryx.onrender.com",
+    liveUrl: "https://plotoryx.onrender.com",
     image: "/assets/images/plotoryx.png",
     category: "web",
     year: "2026",
@@ -159,50 +159,50 @@ export const projectsData: Project[] = [
   },
   {
     title: "Genshin Spin",
-    subtitle: "Interactive Character & Party Randomizer",
+    subtitle: "Gacha Spin-Wheel & Boss Challenge Builder",
     description:
-      "An interactive Genshin Impact spin-wheel web app for generating randomized four-character party lineups, solo challenges, and elemental team compositions with custom filters.",
+      "An interactive Genshin Impact spin-the-wheel randomizer and boss-challenge team builder across 124 characters, featuring multi-criteria roster filters, active pool stats, auto-removal toggles, and session battle records.",
     tags: ["Next.js", "React", "Tailwind CSS", "Web App"],
-    url: "https://genshin-spin.vercel.app",
-    liveUrl: "https://genshin-spin.vercel.app",
-    image: "/assets/images/genshin-spin.jpg",
+    url: "https://genshin-spin.onrender.com",
+    liveUrl: "https://genshin-spin.onrender.com",
+    image: "/assets/images/genshin-spin.png",
     category: "web",
     year: "2026",
     features: [
-      "Smooth animated spin wheel for randomized character & challenge rolls",
-      "Elemental and weapon filters to tailor custom party pools",
-      "Instant 4-slot party builder for co-op and Spiral Abyss runs",
-      "Responsive dark-mode interface crafted for quick desktop and mobile spins"
+      "124-character spin wheel with 5★/4★ pool stats and custom background settings",
+      "Deep roster filtering by rarity, element, gender, weapon, region, and team synergy",
+      "Configurable 1–4 slot team builder with optional Remove After Spin mode",
+      "Session Battle Record tracker logging boss challenges, teams, and clear times"
     ],
     guideSteps: [
-      { title: "Filter Pool", desc: "Select desired elements, weapons, or include your full roster." },
-      { title: "Spin the Wheel", desc: "Launch an animated spin roll to pick your next character." },
-      { title: "Lock Party Slots", desc: "Fill all four team slots for randomized domain or Abyss runs." },
-      { title: "Re-Roll Anytime", desc: "Reset or spin individual slots for fresh team combinations." }
+      { title: "Filter & Manage Roster", desc: "Narrow the 124-character wheel by rarity, element, weapon, or region." },
+      { title: "Configure Team Size", desc: "Pick a 1–4 slot party size and toggle auto-removal after each roll." },
+      { title: "Spin the Wheel", desc: "Roll randomized teammates directly from the active pool." },
+      { title: "Log Battle Records", desc: "Track boss challenge outcomes and clear times in Session Records." }
     ]
   },
   {
     title: "Genshin Archive",
-    subtitle: "Character, Weapon & Build Reference Hub",
+    subtitle: "Teyvat Lore, World & Character Archive",
     description:
-      "A structured Genshin Impact archive and companion web app for browsing character profiles, weapon stats, artifact sets, and quick build references in a clean searchable interface.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Database UI"],
-    url: "https://genshin-archive-lyart.vercel.app",
-    liveUrl: "https://genshin-archive-lyart.vercel.app",
-    image: "/assets/images/genshin-archive.jpg",
+      "An editorial Genshin Impact lore and world archive ('Teyvat Archive') featuring bold typographic spreads, Archon & entity classified files, story chapters, nation indices, and interconnected lore entries.",
+    tags: ["Next.js", "TypeScript", "Editorial UI", "Archive"],
+    url: "https://genshin-lyart.onrender.com",
+    liveUrl: "https://genshin-lyart.onrender.com",
+    image: "/assets/images/genshin-archive.png",
     category: "web",
     year: "2026",
     features: [
-      "Fast searchable directory of characters, weapons, and artifact sets",
-      "Elemental, rarity, and role filtering for rapid lookup",
-      "Clean build cards highlighting recommended stats and gear pairings",
-      "Bento-inspired dark layout optimized for readability during gameplay"
+      "Editorial hero showcase with bold typography and scrolling lore marquee",
+      "Indexed navigation across Characters, Archon & Entity Files, and Story Chapters",
+      "Dedicated World & Regions, Nation Index, and Lore Connections views",
+      "High-contrast brutalist layout pairing character artwork with structured dossiers"
     ],
     guideSteps: [
-      { title: "Search & Filter", desc: "Filter entries by element, rarity, or weapon category." },
-      { title: "Inspect Profiles", desc: "Open character or weapon cards to review key stats and roles." },
-      { title: "Check Builds", desc: "Review recommended artifact sets and main-stat priorities." },
-      { title: "Compare Options", desc: "Switch seamlessly across tabs to plan team investments." }
+      { title: "Enter the Archive", desc: "Explore the editorial landing spread and featured Teyvat chapters." },
+      { title: "Open Navigation Index", desc: "Use the header Menu to jump between Characters, Files, Arcs, and Lore." },
+      { title: "Browse Character & Entity Files", desc: "Inspect character profiles and classified Archon dossiers." },
+      { title: "Trace Lore Connections", desc: "Follow regions, nations, and story chapters across Teyvat." }
     ]
   },
   {
